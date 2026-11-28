@@ -24,6 +24,10 @@ class CliError(Exception):
     pass
 
 
+class AuthorizationRequired(CliError):
+    pass
+
+
 def post(path, **kwargs):
     return requests.post(API_URL + path, timeout=10, allow_redirects=False, **kwargs)
 
@@ -104,12 +108,12 @@ def authorization():
             return {"Authorization": f"Bearer {session['token']}"}
     except (FileNotFoundError, ValueError, TypeError, KeyError):
         pass
-    raise CliError(f"yukicoder の提出許可が必要です。{LOGIN_HINT}")
+    raise AuthorizationRequired(f"yukicoder の提出許可が必要です。{LOGIN_HINT}")
 
 
 def check_response(response):
     if response.status_code == 401:
-        raise CliError(f"yukicoder の提出許可が失効しています。{LOGIN_HINT}")
+        raise AuthorizationRequired(f"yukicoder の提出許可が失効しています。{LOGIN_HINT}")
     if not 200 <= response.status_code < 300:
         raise CliError(f"yukicoder API が HTTP {response.status_code} を返しました。")
 
@@ -157,6 +161,9 @@ def main():
             check()
         else:
             submit(args.url, args.language, args.source)
+    except AuthorizationRequired as error:
+        print(error, file=sys.stderr)
+        return 3
     except CliError as error:
         print(error, file=sys.stderr)
         return 1

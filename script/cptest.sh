@@ -151,6 +151,30 @@ check_atcoder_login() (
     fi
 )
 
+check_yukicoder_login() {
+    local check_status
+    local login_command=oj-yukicoder-login
+
+    timeout 5s "$VENV_PYTHON" ../script/Yukicoder_Submit.py check >/dev/null 2>&1
+    check_status=$?
+    # Yukicoder_Submit.py は提出許可が必要な場合に 3 を返す。
+    case "$check_status" in
+        0) ;;
+        3)
+            if ! command -v "$login_command" >/dev/null 2>&1; then
+                printf -v login_command '%q %q login' "$VENV_PYTHON" "$PWD/../script/Yukicoder_Submit.py"
+            fi
+            {
+                warn "yukicoder の提出許可が未取得・期限切れ・失効のいずれかです。"
+                printf '  1. WSL のターミナルで %s を実行します。\n' "$login_command"
+                printf '  2. 開いたブラウザで yukicoder にログインし、cptest の「許可する」を押します。\n'
+                printf '  3. 「yukicoder の提出を許可しました。」と表示されたら、テストタスクを再実行します。\n'
+            } >&2
+            ;;
+        *) warn "yukicoder の提出許可を確認できませんでした。" >&2 ;;
+    esac
+}
+
 try_submit() {
     local submission_file="$1"
     local -a command
@@ -248,6 +272,8 @@ fi
 if [[ "$problem_url" == https://atcoder.jp/* ]]; then
 	# テスト結果と後処理の出力が終わってから警告を表示する。
 	trap 'check_atcoder_login' EXIT
+elif [[ "$problem_url" == https://yukicoder.me/* ]]; then
+	trap 'check_yukicoder_login' EXIT
 fi
 
 # ジャッジスクリプトのパス設定
