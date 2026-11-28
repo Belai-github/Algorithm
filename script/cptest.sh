@@ -153,15 +153,21 @@ check_atcoder_login() (
 
 try_submit() {
     local submission_file="$1"
+    local -a command
 
-    if [[ "$problem_url" == https://atcoder.jp/* ]] &&
-        ! "$VENV_PYTHON" ../script/AtCoder_Submit_Check.py "$problem_url"; then
-        info "ブラウザの提出欄 $browser_submit_url"
-        return 1
+    if [[ "$problem_url" == https://atcoder.jp/* ]]; then
+        if ! "$VENV_PYTHON" ../script/AtCoder_Submit_Check.py "$problem_url"; then
+            info "ブラウザの提出欄 $browser_submit_url"
+            return 1
+        fi
+        command=("$OJ_EXEC" submit --yes --wait 0 --no-open --language "$submit_lang_id"
+            "$problem_url" "$submission_file")
+    else
+        command=("$VENV_PYTHON" ../script/Yukicoder_Submit.py submit
+            "$problem_url" "$submit_lang_id" "$submission_file")
     fi
 
-    if timeout 20s "$OJ_EXEC" submit --yes --wait 0 --no-open --language "$submit_lang_id" \
-        "$problem_url" "$submission_file"; then
+    if timeout 20s "${command[@]}"; then
         return 0
     fi
     warn "自動提出の成功を確認できませんでした。手動で提出する前に提出履歴を確認してください。"
