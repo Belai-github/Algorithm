@@ -151,30 +151,33 @@ check_atcoder_login() (
     fi
 )
 
-try_atcoder_submit() {
+try_submit() {
     local submission_file="$1"
 
-    if "$VENV_PYTHON" ../script/AtCoder_Submit_Check.py "$problem_url"; then
-        if timeout 20s "$OJ_EXEC" submit --yes --wait 0 --no-open --language "$lang_id" \
-            "$problem_url" "$submission_file"; then
-            return 0
-        fi
-        warn "自動提出の成功を確認できませんでした。手動で提出する前に提出履歴を確認してください。"
-        info "${problem_url%%/tasks/*}/submissions/me"
+    if [[ "$problem_url" == https://atcoder.jp/* ]] &&
+        ! "$VENV_PYTHON" ../script/AtCoder_Submit_Check.py "$problem_url"; then
+        info "ブラウザの提出欄 $browser_submit_url"
+        return 1
     fi
 
-    info "ブラウザの提出欄 ${problem_url%%#*}#submit"
+    if timeout 20s "$OJ_EXEC" submit --yes --wait 0 --no-open --language "$submit_lang_id" \
+        "$problem_url" "$submission_file"; then
+        return 0
+    fi
+    warn "自動提出の成功を確認できませんでした。手動で提出する前に提出履歴を確認してください。"
+    info "$submission_history_url"
+    info "ブラウザの提出欄 $browser_submit_url"
     return 1
 }
 
-submit_atcoder_cpp() (
+submit_cpp() (
     local work_dir
     work_dir="$(mktemp -d)" || return 1
     local submission_file="$work_dir/submission.cpp"
     trap 'rm -f -- "$submission_file"; rmdir -- "$work_dir"' EXIT
 
     "$BUNDLE_SH" --output "$submission_file" "$file_path" || return
-    if ! try_atcoder_submit "$submission_file"; then
+    if ! try_submit "$submission_file"; then
         "$BUNDLE_SH" --publish "$submission_file" "$file_dir/submission.cpp"
     fi
 )
@@ -203,10 +206,12 @@ if [[ "$file_path" == *.cpp ]]; then
 	src_stem="${src_base%.*}" # 拡張子なし
 	out_dir="$file_dir/out"
 	exe_path="$out_dir/$src_stem"
-	lang_id=6017
+	atcoder_lang_id=6017
+	yukicoder_lang_id=cpp23
 elif [[ "$file_path" == *.py ]]; then
 	exe_path="$PYPY_EXEC $file_path"
-	lang_id=6083
+	atcoder_lang_id=6083
+	yukicoder_lang_id=pypy3
 else
 	error "Unsupported file extension. Only .cpp and .py are supported."
 	exit 1
@@ -331,6 +336,21 @@ else
 	oj_status=$?
 fi
 
+submit_lang_id=""
+case "$problem_url" in
+	https://atcoder.jp/*)
+		submit_lang_id="$atcoder_lang_id"
+		browser_submit_url="${problem_url%%#*}#submit"
+		submission_history_url="${problem_url%%/tasks/*}/submissions/me"
+		;;
+	https://yukicoder.me/problems/*)
+		submit_lang_id="$yukicoder_lang_id"
+		submission_base_url="${problem_url%%[?#]*}"
+		browser_submit_url="${submission_base_url%/}/submit"
+		submission_history_url="${submission_base_url%/}/submissions?my_submission=enabled"
+		;;
+esac
+
 # テスト結果判定
 if [ $oj_status -eq 0 ]; then
 	if [ "$tolerance_pass" = true ]; then
@@ -341,20 +361,20 @@ if [ $oj_status -eq 0 ]; then
 	fi
 
 	if [[ "$file_path" == *.cpp ]]; then
-		if [[ "$problem_url" == https://atcoder.jp/* ]]; then
-			submit_atcoder_cpp
+		if [[ -n "$submit_lang_id" ]]; then
+			submit_cpp
 		else
 			"$BUNDLE_SH" "$file_path"
 		fi
 	elif [[ "$file_path" == *.py ]]; then
 		if "$AUTOFLAKE_EXEC" --in-place --remove-all-unused-imports "$file_path"; then
 			success "Python code formatted with autoflake."
-			if [[ "$problem_url" == https://atcoder.jp/* ]] && try_atcoder_submit "$file_path"; then
+			if [[ -n "$submit_lang_id" ]] && try_submit "$file_path"; then
 				exit 0
 			fi
 		else
 			error "Failed to format Python code with autoflake."
-			if [[ "$problem_url" == https://atcoder.jp/* ]]; then
+			if [[ -n "$submit_lang_id" ]]; then
 				exit 1
 			fi
 		fi
