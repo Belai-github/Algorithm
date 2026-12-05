@@ -177,6 +177,7 @@ check_yukicoder_login() {
 
 try_submit() {
     local submission_file="$1"
+    local answer
     local -a command
 
     if [[ "$problem_url" == https://atcoder.jp/* ]]; then
@@ -189,6 +190,11 @@ try_submit() {
     else
         command=("$VENV_PYTHON" ../script/Yukicoder_Submit.py submit
             "$problem_url" "$submit_lang_id" "$submission_file")
+    fi
+
+    printf '提出しますか？ [y/N] ' >&2
+    if ! read -r answer || [[ "$answer" != [yY] ]]; then
+        return 1
     fi
 
     if timeout 20s "${command[@]}"; then
