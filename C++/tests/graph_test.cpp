@@ -114,7 +114,7 @@ static void test_tree(){
     assert(a==b && a[0]==28 && a[1]==11);
     auto all=t.rerooting_dp(plus,0LL,pass,vertex);
     assert(all==vector<long long>(7,28));
-    // Distinct aggregate and vertex types, with direction-dependent edge transition.
+    // Noncommutative aggregate, with direction-dependent edge transition.
     auto op=[](string a,const string& b){return a+b;};
     auto pe=[](string x,const auto& e){return "["+to_string(e.from)+">"+to_string(e.to)+x+"]";};
     auto pv=[](string x,int v){return "("+to_string(v)+x+")";};
@@ -123,6 +123,13 @@ static void test_tree(){
         auto rooted=t.rooted(v);
         assert(rooted.bottom_up_dp(op,string{},pe,pv)[v]==rr[v]);
     }
+    struct V { long long value; };
+    auto distinct_edge=[](const V& x,const auto&){return x.value;};
+    auto distinct_vertex=[](long long x,int){return V{x+1};};
+    auto distinct_down=r.bottom_up_dp(plus,0LL,distinct_edge,distinct_vertex);
+    auto distinct_all=r.rerooting_dp(plus,0LL,distinct_edge,distinct_vertex);
+    assert(distinct_down[0].value==7 && distinct_down[1].value==3);
+    for(const auto& x:distinct_all)assert(x.value==7);
     auto booldp=r.bottom_up_dp<bool>([](int,const auto& cs){return cs.empty();});
     assert(booldp[3] && !booldp[0]);
     for(int u=0;u<7;++u)for(int v=0;v<7;++v){
@@ -173,6 +180,35 @@ static void test_random(){
                 for(int k=0;k<int(p.size());++k)assert(r.jump(s,v,k)==p[k]);
             }
         }
+    }
+    for(int trial=0;trial<100;++trial){
+        int n=1+gen()%12;
+        Graph g(n);
+        for(int i=0;i<24;++i)g.add_edge(gen()%n,gen()%n);
+        auto count_components=[&](int skip_edge,int skip_vertex){
+            vector<unsigned char> seen(n,0);
+            int count=0;
+            for(int s=0;s<n;++s)if(s!=skip_vertex && !seen[s]){
+                ++count;vector<int> st{s};seen[s]=1;
+                while(!st.empty()){
+                    int v=st.back();st.pop_back();
+                    for(const auto& e:g[v])if(e.id!=skip_edge && e.to!=skip_vertex && !seen[e.to]){
+                        seen[e.to]=1;st.push_back(e.to);
+                    }
+                }
+            }
+            return count;
+        };
+        int base=count_components(-1,-1);
+        vector<int> bridges,cuts;
+        for(int id=0;id<g.m();++id)if(count_components(id,-1)>base)bridges.push_back(id);
+        for(int v=0;v<n;++v)if(count_components(-1,v)>base)cuts.push_back(v);
+        auto low=g.lowlink();assert(low.bridges==bridges && low.articulation_points==cuts);
+        DiGraph d(n);
+        for(const auto& e:g.edges())d.add_edge(e.from,e.to);
+        auto scc=d.scc();auto fw=d.floyd_warshall();
+        for(int u=0;u<n;++u)for(int v=0;v<n;++v)
+            assert((scc.id[u]==scc.id[v])==(fw[u][v]!=graph::ShortestPathResult<long long>::inf && fw[v][u]!=graph::ShortestPathResult<long long>::inf));
     }
     // Iterative DFS and DP must handle a long path without stack overflow.
     constexpr int N=100000;
