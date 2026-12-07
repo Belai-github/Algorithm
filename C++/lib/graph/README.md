@@ -17,7 +17,7 @@
 | [木全体の解析](#7-木全体の解析)           | [distance_from](#distance_from)、[diameter](#diameter)、[centroids](#centroids)、[centroid_decomposition](#centroid_decomposition)                                                                                                                                                                                                                                                                                                      |
 | [汎用木DP](#8-汎用木dp)                       | [bottom_up_dp（4引数）](#bottom_up_dp4引数)、[bottom_up_dp（1引数）](#bottom_up_dp1引数)、[top_down_dp](#top_down_dp)、[rerooting_dp](#rerooting_dp)                                                                                                                                                                                                                                                                                  |
 | [使用例](#9-使用例)                        | BFS、最短経路数、辺の除外、木DP、HLD                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [旧APIからの移行・テスト](#10-旧apiからの移行テスト)      | 移行表、テストの実行                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| [テスト](#10-テスト) | テストの実行、参考文献 |
 
 ## 1. 使い方・共通仕様
 
@@ -1395,25 +1395,7 @@ long long subtree_sum = seg.prod(l, r);
 
 経路和は O(log² N)、点更新と部分木和は O(log N) です。和は可換なので区間の方向を無視できます。行列積などの非可換演算の場合は、逆順に集約するデータ構造も用意し、3引数コールバックで `rev` を参照します。
 
-## 10. 旧APIからの移行・テスト
-
-旧 `RootedTree.hpp`、`StaticRootedTree.hpp`、`Rerooting.hpp` は廃止しました。新規コードでは `Graph.hpp` を使用してください。`ImplicitDijkstra.hpp` は暗黙グラフ・状態空間探索用として独立しています。
-
-| 旧API                                             | 新API                                                                   |
-| ------------------------------------------------- | ----------------------------------------------------------------------- |
-| `StaticRootedTree<Cost>(...)`                     | `Tree` / `WTree` または `BasicGraph<false, Cost, true>` から `rooted()` |
-| `basic_init()` / `doubling_init()` / `all_init()` | `rooted()` による共通前計算                                             |
-| `get_dist(u, v)`                                  | `R.dist(u, v)`                                                          |
-| `get_path(u, v)`                                  | `R.path(u, v)` または `R.edge_path(u, v)`                               |
-| `get_diameter()`                                  | `T.diameter()`                                                          |
-| `get_interval(v)`                                 | `R.subtree_interval(v)`                                                 |
-| `bottom_up_dp(init, merge)`                       | `R.bottom_up_dp<T>(transition)` または4引数形式                         |
-| `rerooting(op, e, put_edge, put_vertex)`          | `R.rerooting_dp(op, e, put_edge, put_vertex)`                           |
-| 辺の `w` / `idx`                                  | `cost` / `id`                                                           |
-
-辺リストから構築する場合、旧APIの既定の1-indexed入力とは異なり、新APIは0-indexedです。また、公開配列の代わりにアクセサを使用します。HLD順と旧Euler Tourの頂点順が一致するとは限りません。
-
-### テスト
+## 10. テスト
 
 リポジトリのルートで次を実行します。
 
