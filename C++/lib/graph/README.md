@@ -199,8 +199,9 @@ auto dp = R.top_down_dp(0LL, [](long long x, const auto& e) {
 
 ## 旧実装との関係
 
-RootedTree.hpp、StaticRootedTree.hpp、Rerooting.hpp は互換性のため削除・置換していない。
-新しい根付き木型は graph::RootedTree で、旧来のグローバル型と区別する。
+旧 RootedTree.hpp、StaticRootedTree.hpp、Rerooting.hpp は Graph.hpp に統合したため廃止した。
+根付き木は Tree / WTree の rooted() で生成する graph::RootedTree を利用する。
+旧 API から移行する際は、辺リストの頂点番号（0-indexed）、辺の cost / id、木DPのコールバック形式に注意する。
 既存の ImplicitDijkstra.hpp は暗黙グラフ・状態空間探索専用として独立させる。
 
 ## テスト
