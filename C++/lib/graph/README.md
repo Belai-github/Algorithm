@@ -11,7 +11,7 @@
 | [使い方・共通仕様](#getting-started)       | 型エイリアス、入力規則、計算量の表記                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [構築と辺の操作](#construction)            | [コンストラクタ](#constructor)、[operator>>](#stream-input)、[add_edge](#add_edge)、[辺の参照](#edge-access)                                                                                                                                                                                                                                                                                                                            |
 | [探索・最短路](#shortest-path)             | [bfs](#bfs)、[zero_one_bfs](#zero_one_bfs)、[dijkstra](#dijkstra)、[bellman_ford](#bellman_ford)、[floyd_warshall](#floyd_warshall)、[dag_shortest_path](#dag_shortest_path)                                                                                                                                                                                                                                                            |
-| [探索結果とコールバック](#shortest-result) | [ShortestPathResult](#shortest-result)、[BellmanFordResult](#bellman-result)、[コールバック](#callbacks)、[dfs / dfs_all](#dfs)                                                                                                                                                                                                                                                                                                         |
+| [探索結果とコールバック](#search-results) | [ShortestPathResult](#shortest-result)、[BellmanFordResult](#bellman-result)、[コールバック](#callbacks)、[dfs / dfs_all](#dfs)                                                                                                                                                                                                                                                                                                         |
 | [グラフの解析・変換](#graph-algorithms)    | [connected_components](#connected_components)、[is_tree](#is_tree)、[is_bipartite](#is_bipartite)、[find_cycle](#find_cycle)、[scc](#scc)、[condensation](#condensation)、[topological_sort](#topological_sort)、[lowlink](#lowlink)、[biconnected_components](#biconnected_components)、[two_edge_connected_components](#two_edge_connected_components)、[kruskal](#kruskal)、[eulerian_trail](#eulerian_trail)、[reversed](#reversed) |
 | [根付き木](#rooted-tree)                   | [rooted](#rooted)、[基本情報](#rooted-info)、[lca・dist](#lca)、[jump](#jump)、[経路復元](#tree-path)、[HLD・部分木区間](#hld)、[virtual_tree](#virtual_tree)                                                                                                                                                                                                                                                                           |
 | [木全体の解析](#tree-algorithms)           | [distance_from](#distance_from)、[diameter](#diameter)、[centroids](#centroids)、[centroid_decomposition](#centroid_decomposition)                                                                                                                                                                                                                                                                                                      |
@@ -19,7 +19,7 @@
 | [使用例](#examples)                        | BFS、最短経路数、辺の除外、木DP、HLD                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [旧APIからの移行・テスト](#migration)      | 移行表、テストの実行                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
-<a id="getting-started"></a>
+<a name="getting-started"></a>
 
 ## 1. 使い方・共通仕様
 
@@ -143,11 +143,11 @@ BFSの距離型は常に `int` です。0-1 BFS、Dijkstra法、Bellman-Ford法�
 
 以下では距離・重みの集約結果の型を `D`、保存される辺の重みの型を `C` と表記します。未到達を表す値には距離型の最大値 `std::numeric_limits<D>::max()` を用います。有限の距離、重みの総和、途中の加減算は型の表現範囲内に収め、未到達の値と衝突しないようにしてください。オーバーフローをすべてのAPIで検出するわけではありません。
 
-<a id="construction"></a>
+<a name="construction"></a>
 
 ## 2. 構築と辺の操作
 
-<a id="constructor"></a>
+<a name="constructor"></a>
 
 ### コンストラクタ
 
@@ -192,7 +192,7 @@ WGraph H(3, vector<tuple<int, int, long long>>{
 });
 ```
 
-<a id="stream-input"></a>
+<a name="stream-input"></a>
 
 ### operator>>
 
@@ -217,7 +217,7 @@ DiGraph H(N, M, graph::zero_based);
 cin >> H;
 ```
 
-<a id="add_edge"></a>
+<a name="add_edge"></a>
 
 ### add_edge
 
@@ -232,7 +232,7 @@ cin >> H;
 
 **計算量**：償却 O(1)。
 
-<a id="edge-access"></a>
+<a name="edge-access"></a>
 
 ### 辺と隣接リストの参照
 
@@ -274,7 +274,7 @@ for (const auto& e : G[1]) {
 
 **計算量**：各取得は O(1)。隣接辺全体の列挙は隣接辺数に比例します。
 
-<a id="shortest-path"></a>
+<a name="shortest-path"></a>
 
 ## 3. 探索・最短路
 
@@ -291,7 +291,7 @@ for (const auto& e : G[1]) {
 
 BFS・0-1 BFS・Dijkstra法は多始点探索に対応します。始点を複数指定した場合は、いずれかの始点からの最短距離を求めます。
 
-<a id="bfs"></a>
+<a name="bfs"></a>
 
 ### bfs
 
@@ -313,7 +313,7 @@ auto d = G.bfs(0);
 auto d2 = G.bfs(vector<int>{0, 3});
 ```
 
-<a id="zero_one_bfs"></a>
+<a name="zero_one_bfs"></a>
 
 ### zero_one_bfs
 
@@ -330,7 +330,7 @@ graph::ShortestPathResult<D> G.zero_one_bfs(const vector<int>& sources, Options.
 
 **戻り値**：[ShortestPathResult](#shortest-result)。
 
-<a id="dijkstra"></a>
+<a name="dijkstra"></a>
 
 ### dijkstra
 
@@ -358,7 +358,7 @@ if (d.reachable(t)) {
 
 BFS、0-1 BFS、Dijkstra法のイベント通知や探索条件は、[コールバックの節](#callbacks)を参照してください。
 
-<a id="bellman_ford"></a>
+<a name="bellman_ford"></a>
 
 ### bellman_ford
 
@@ -387,7 +387,7 @@ if (!d.reachable(t)) {
 }
 ```
 
-<a id="floyd_warshall"></a>
+<a name="floyd_warshall"></a>
 
 ### floyd_warshall
 
@@ -403,7 +403,7 @@ Floyd-Warshall法で全頂点対最短路を求めます。戻り値 `d[u][v]` �
 
 **計算量**：時間 O(N³+M)、空間 O(N²)。
 
-<a id="dag_shortest_path"></a>
+<a name="dag_shortest_path"></a>
 
 ### dag_shortest_path
 
@@ -419,9 +419,11 @@ graph::ShortestPathResult<D> G.dag_shortest_path(int s, Options... options) cons
 
 **戻り値**：[ShortestPathResult](#shortest-result)。
 
-<a id="shortest-result"></a>
+<a name="search-results"></a>
 
 ## 4. 探索結果型とコールバック
+
+<a name="shortest-result"></a>
 
 ### ShortestPathResult
 
@@ -462,7 +464,7 @@ struct ShortestPathResult {
 
 早期終了時は `dist` に未確定の暫定値が残る場合があります。確定済みの距離だけを使うには `reachable` または `settled` を確認してください。早期終了後の `reachable(v) == false` は、v への経路が存在しないことを意味するとは限りません。
 
-<a id="bellman-result"></a>
+<a name="bellman-result"></a>
 
 ### BellmanFordResult
 
@@ -488,7 +490,7 @@ struct BellmanFordResult : ShortestPathResult<D> {
 
 `has_negative_cycle()` は始点から到達可能な負閉路の有無を返します。計算量は O(N) です。
 
-<a id="callbacks"></a>
+<a name="callbacks"></a>
 
 ### コールバックの指定方法
 
@@ -550,7 +552,7 @@ auto d = G.dijkstra(s,
 - 通知コールバックから外部の変数を更新することは可能です。コールバックは型を保持したまま渡され、`std::function` による型消去は行いません。
 - 無向グラフの辺フィルタで辺そのものを除外したい場合は、方向にかかわらず同じ辺IDについて同じ結果を返してください。
 
-<a id="dfs"></a>
+<a name="dfs"></a>
 
 ### dfs / dfs_all
 
@@ -603,11 +605,11 @@ T.dfs(0, graph::on_return([&](const auto& e) {
 }));
 ```
 
-<a id="graph-algorithms"></a>
+<a name="graph-algorithms"></a>
 
 ## 5. グラフの解析・変換
 
-<a id="connected_components"></a>
+<a name="connected_components"></a>
 
 ### connected_components
 
@@ -621,7 +623,7 @@ vector<vector<int>> G.connected_components() const;
 
 **計算量**：O(N+M)。
 
-<a id="is_tree"></a>
+<a name="is_tree"></a>
 
 ### is_tree / validate_tree
 
@@ -636,7 +638,7 @@ void G.validate_tree() const;
 
 **計算量**：O(N+M)。
 
-<a id="is_bipartite"></a>
+<a name="is_bipartite"></a>
 
 ### is_bipartite
 
@@ -650,7 +652,7 @@ bool G.is_bipartite() const;
 
 **計算量**：O(N+M)。
 
-<a id="find_cycle"></a>
+<a name="find_cycle"></a>
 
 ### find_cycle
 
@@ -671,7 +673,7 @@ struct TrailResult {
 
 **計算量**：O(N+M)。
 
-<a id="scc"></a>
+<a name="scc"></a>
 
 ### scc
 
@@ -697,7 +699,7 @@ if (s.id[u] == s.id[v]) {
 }
 ```
 
-<a id="condensation"></a>
+<a name="condensation"></a>
 
 ### condensation
 
@@ -711,7 +713,7 @@ DiGraph G.condensation(const graph::SCCResult& s) const;
 
 **計算量**：O(N+M log(M+2))。
 
-<a id="topological_sort"></a>
+<a name="topological_sort"></a>
 
 ### topological_sort
 
@@ -734,7 +736,7 @@ if (ord) {
 }
 ```
 
-<a id="lowlink"></a>
+<a name="lowlink"></a>
 
 ### lowlink
 
@@ -759,7 +761,7 @@ struct LowLinkResult {
 
 **計算量**：O(N+M+B log(B+2))。B は橋の数です。橋IDの整列を含みます。
 
-<a id="biconnected_components"></a>
+<a name="biconnected_components"></a>
 
 ### biconnected_components
 
@@ -779,7 +781,7 @@ struct BiconnectedResult {
 
 **計算量**：O(N+M log(M+2))。各ブロックの頂点列の整列と重複除去を含みます。
 
-<a id="two_edge_connected_components"></a>
+<a name="two_edge_connected_components"></a>
 
 ### two_edge_connected_components
 
@@ -793,7 +795,7 @@ vector<vector<int>> G.two_edge_connected_components() const;
 
 **計算量**：O(N+M+B log(B+2))。B は橋の数。
 
-<a id="kruskal"></a>
+<a name="kruskal"></a>
 
 ### kruskal
 
@@ -820,7 +822,7 @@ Kruskal法で最小全域森を求めます。グラフが連結なら最小全�
 
 **計算量**：O(N+M log(M+2))。
 
-<a id="eulerian_trail"></a>
+<a name="eulerian_trail"></a>
 
 ### eulerian_trail
 
@@ -838,7 +840,7 @@ optional<graph::TrailResult> G.eulerian_trail(int start = -1) const;
 
 **計算量**：O(N+M)。
 
-<a id="reversed"></a>
+<a name="reversed"></a>
 
 ### reversed
 
@@ -852,11 +854,11 @@ GType G.reversed() const;
 
 **計算量**：O(N+M)。
 
-<a id="rooted-tree"></a>
+<a name="rooted-tree"></a>
 
 ## 6. 根付き木
 
-<a id="rooted"></a>
+<a name="rooted"></a>
 
 ### rooted
 
@@ -882,7 +884,7 @@ int a = R.lca(u, v);
 
 以下では `R` を根付き木のオブジェクトとします。各頂点番号は有効な範囲にあるものとします。
 
-<a id="rooted-info"></a>
+<a name="rooted-info"></a>
 
 ### 基本情報
 
@@ -910,7 +912,7 @@ int a = R.lca(u, v);
 
 `children` の辺は元の隣接リスト順です。`preorder` と `postorder` もこの順序に従います。`euler_order` は重い子を先に訪問する別の順序です。DPの処理順とHLDの配列位置を混同しないようにしてください。
 
-<a id="lca"></a>
+<a name="lca"></a>
 
 ### lca / dist / edge_distance / is_ancestor / on_path
 
@@ -924,7 +926,7 @@ int a = R.lca(u, v);
 
 木では任意の2頂点間の単純路が一意です。`dist` はその単純路の重みの総和を返します。重みなしなら `edge_distance` と値が一致します。負の重みを含む木でも単純路の重みを求められます。
 
-<a id="jump"></a>
+<a name="jump"></a>
 
 ### kth_ancestor / jump
 
@@ -941,7 +943,7 @@ k が0なら出発頂点、指定できる最大値なら到着頂点を返し�
 
 **計算量**：O(log N)。
 
-<a id="tree-path"></a>
+<a name="tree-path"></a>
 
 ### path / edge_path
 
@@ -954,7 +956,7 @@ u から v への単純路の頂点列、または辺ID列を返します。u=v 
 
 **計算量**：O(log N+L)。L は経路の辺数。
 
-<a id="hld"></a>
+<a name="hld"></a>
 
 ### in / out / vertex_at / subtree_interval
 
@@ -1046,7 +1048,7 @@ R.for_each_subtree(v, [&](int l, int r) {
 
 セグメント木はライブラリに内蔵していません。ACLなどの区間データ構造と組み合わせて使用します。
 
-<a id="virtual_tree"></a>
+<a name="virtual_tree"></a>
 
 ### virtual_tree
 
@@ -1072,13 +1074,13 @@ struct VirtualTreeResult {
 
 **計算量**：O(K log(K+2)+K log N)。K は入力頂点数。重複除去後の指定頂点数が k なら、k が1以上の場合の補助木の頂点数は高々 2k−1 です。
 
-<a id="tree-algorithms"></a>
+<a name="tree-algorithms"></a>
 
 ## 7. 木全体の解析
 
 以下のAPIは `Tree`、`WTree` など、`IsTree = true` の型でのみ利用できます。実際のグラフが有効な木であることが必要です。
 
-<a id="distance_from"></a>
+<a name="distance_from"></a>
 
 ### distance_from
 
@@ -1092,7 +1094,7 @@ s から全頂点への単純路の重みの総和を返します。根付き木
 
 **計算量**：O(N)。
 
-<a id="diameter"></a>
+<a name="diameter"></a>
 
 ### diameter
 
@@ -1119,7 +1121,7 @@ struct DiameterResult {
 
 **計算量**：O(N)。
 
-<a id="centroids"></a>
+<a name="centroids"></a>
 
 ### centroids
 
@@ -1131,7 +1133,7 @@ vector<int> T.centroids() const;
 
 **計算量**：O(N)。戻り値の要素数は1または2です。
 
-<a id="centroid_decomposition"></a>
+<a name="centroid_decomposition"></a>
 
 ### centroid_decomposition
 
@@ -1145,7 +1147,7 @@ vector<int> T.centroid_decomposition() const;
 
 **計算量**：O(N log N)。
 
-<a id="tree-dp"></a>
+<a name="tree-dp"></a>
 
 ## 8. 汎用木DP
 
@@ -1191,7 +1193,7 @@ dp[f] ── put_edge(dp[f], f → v) ──┘
 
 葉では集約対象となる子がいないため、DP値は `put_vertex(e, v)` になります。頂点の初期化を別に定義する必要はありません。
 
-<a id="bottom-up-monoid"></a>
+<a name="bottom-up-monoid"></a>
 
 ### bottom_up_dp（4引数）
 
@@ -1222,7 +1224,7 @@ auto dp = R.bottom_up_dp(op, 0LL, put_edge, put_vertex);
 // dp[v] = 頂点 v の部分木の A の総和
 ```
 
-<a id="bottom-up-transition"></a>
+<a name="bottom-up-transition"></a>
 
 ### bottom_up_dp（1引数）
 
@@ -1304,7 +1306,7 @@ auto dp = R.bottom_up_dp<vector<long long>>(
 
 この例では任意の頂点集合を選ぶため、DP配列に含まれる個数はすべて実現可能です。選択に制約を追加する場合は、到達不能状態の処理と加算時のオーバーフロー対策が必要になります。
 
-<a id="top_down_dp"></a>
+<a name="top_down_dp"></a>
 
 ### top_down_dp
 
@@ -1331,7 +1333,7 @@ auto dp = R.top_down_dp(0LL, [](long long x, const auto& e) {
 });
 ```
 
-<a id="rerooting_dp"></a>
+<a name="rerooting_dp"></a>
 
 ### rerooting_dp
 
@@ -1398,7 +1400,7 @@ auto ans = T.rerooting_dp(op, S{0, 0}, put_edge, put_vertex);
 // ans[v].sum = v から全頂点への距離の総和
 ```
 
-<a id="examples"></a>
+<a name="examples"></a>
 
 ## 9. 使用例
 
@@ -1495,7 +1497,7 @@ long long subtree_sum = seg.prod(l, r);
 
 経路和は O(log² N)、点更新と部分木和は O(log N) です。和は可換なので区間の方向を無視できます。行列積などの非可換演算の場合は、逆順に集約するデータ構造も用意し、3引数コールバックで `rev` を参照します。
 
-<a id="migration"></a>
+<a name="migration"></a>
 
 ## 10. 旧APIからの移行・テスト
 
