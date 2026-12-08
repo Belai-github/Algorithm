@@ -1,12 +1,40 @@
 # arbitrary_mod_convolution
 
-異なる 3 つの素数を法とする畳み込み結果を合成し、指定の係数型で結果を返すことを意図した実装です。
+AC Library の modint を係数とする多項式の畳み込みを、その modint の法で求めます。
+
+```cpp
+#include "arbitrary_mod_convolution.hpp"
+```
+
+## arbitrary_convolution
 
 ```cpp
 template <class T>
 std::vector<T> arbitrary_convolution(const std::vector<T>& a, const std::vector<T>& b);
 ```
 
-引数 `a`、`b` は次数の昇順に並べた多項式の係数列です。
+`a` と `b` は低次から順に並べた係数列です。どちらかが空なら空の配列を返します。それ以外では、長さ `a.size() + b.size() - 1` の係数列を返します。
 
-現行ヘッダには未宣言の識別子 `m3` があり、インクルード時にコンパイルエラーになります。さらに、想定されている ACL の動的 modint から内部の静的 modint へ直接変換できず、剰余の復元に使う定数も対応する逆元と一致しません。このため、現時点で利用できる畳み込み API はありません。
+### 制約
+
+- `T` は ACL の静的または動的 modint です。動的 modint は係数を作る前に `T::set_mod` で法を設定してください。
+- 両方の入力が空でない場合、結果の長さは 2 の 23 乗以下です。
+
+### 計算量
+
+結果の長さを n として、時間は O(n log(n + 1))、領域は O(n) です。内部では 3 種類の NTT 用の素数で畳み込み、中国剰余定理で各係数を復元します。この 3 素数の積は、上の長さ制約と ACL の modint が扱える法の範囲で生じる整数係数の上限を超えています。
+
+## 使用例
+
+```cpp
+#include <cassert>
+#include "arbitrary_mod_convolution.hpp"
+
+int main() {
+    using mint = atcoder::modint;
+    mint::set_mod(1000000007);
+    const std::vector<mint> a{1, 2, 3}, b{4, 5};
+    const auto c = arbitrary_convolution(a, b);
+    assert((c == std::vector<mint>{4, 13, 22, 15}));
+}
+```

@@ -34,7 +34,7 @@
 | `Meguru_method.hpp` | 整数・実数の二分探索 | [Meguru_method](docs/Meguru_method.md) |
 | `Sieve_of_Eratosthenes.hpp` | 素数判定表 | [Sieve_of_Eratosthenes](docs/Sieve_of_Eratosthenes.md) |
 | `SmallestPrimeFactor.hpp` | 前計算付きの素因数分解 | [SmallestPrimeFactor](docs/SmallestPrimeFactor.md) |
-| `arbitrary_mod_convolution.hpp` | 任意法での畳み込み（現行ヘッダはコンパイル不可） | [arbitrary_mod_convolution](docs/arbitrary_mod_convolution.md) |
+| `arbitrary_mod_convolution.hpp` | 任意法での畳み込み | [arbitrary_mod_convolution](docs/arbitrary_mod_convolution.md) |
 | `divisors.hpp` | 約数列挙 | [divisors](docs/divisors.md) |
 | `factorial.hpp` | 階乗・逆階乗の前計算と二項係数 | [factorial](docs/factorial.md) |
 | `isqrt.hpp` | 切り下げ整数平方根 | [isqrt](docs/isqrt.md) |
