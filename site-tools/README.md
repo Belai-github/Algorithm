@@ -1,0 +1,23 @@
+# ドキュメントサイトの保守
+
+仕様の原本は `C++/lib/README.md`、`C++/lib/docs/*.md`、`C++/lib/template/README.md` です。HTMLを直接編集する必要はありません。左側のナビゲーションはライブラリ索引の分類とリンクから生成されます。
+
+## ローカルビルド
+
+リポジトリのルートで Python 3.12 を使います。
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r site-tools/requirements.txt
+python site-tools/build.py
+python site-tools/build.py --serve
+```
+
+ビルド結果は `.site-build/site/` に出力されます。元のMarkdownを編集した場合は再度ビルドしてください。プレビューのために生成されるファイルもコミットしません。
+
+## 自動公開
+
+GitHub Pages の Source を GitHub Actions に設定します。main のライブラリ・サイト設定の変更で `docs-deploy.yml` が起動します。Markdownの相対リンクとアンカーはビルド時に検査され、問題があれば公開前に失敗します。C++の実装・テストへの相対リンクはGitHub上のファイルへ変換されます。外部サイトの応答は検査対象外です。
+
+公開先: https://belai-github.github.io/Algorithm/
