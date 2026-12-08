@@ -23,3 +23,11 @@ GitHub Pages の Source を GitHub Actions に設定します。main のライ�
 公開先: https://belai-github.github.io/Algorithm/
 
 仕様書の改稿は [執筆規則](DOCUMENTATION_STYLE.md) に従います。
+
+## 数式とスタイル
+
+仕様書の数式は Arithmatex で処理し、MathJax でブラウザに表示します。インラインは `$...$` または `\(...\)`、ブロックは `$$...$$` または `\[...\]` を使えます。GitHub上の表示との互換性を考慮し、原則としてドル記法を使用します。コードブロックとインラインコードは数式変換の対象外です。
+
+スタイルは `site-tools/assets/extra.css` にまとめています。MathJax 本体はバージョンを固定した CDN から読み込みます。
+
+ビルド後に `python site-tools/test_math.py` を実行すると、数式の4種類の記法、コード内のリテラル、生成HTMLの数式マーカーを検査できます。

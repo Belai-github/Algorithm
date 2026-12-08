@@ -49,6 +49,9 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.arithmatex:
       generic: true
+      inline_syntax: [dollar, round]
+      block_syntax: [dollar, square, begin]
+      smart_dollar: true
 extra_css:
   - assets/extra.css
 extra_javascript:
