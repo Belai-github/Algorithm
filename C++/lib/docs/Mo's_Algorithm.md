@@ -2,13 +2,15 @@
 
 区間クエリを先にまとめて受け取り、端点を移動しながら処理します。要素を追加・削除して区間の集計値を更新できるときに使います。
 
+## インクルード
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
 #include "Mo's_Algorithm.hpp"
 ```
 
-このヘッダは `HilbertOrder.hpp` を読み込みます。同じ翻訳単位で使う場合は `Mo's_Algorithm.hpp` から読み込んでください。[HilbertOrder の仕様書](HilbertOrder.md)
+依存先：[HilbertOrder](HilbertOrder.md)。
 
 ## コンストラクタ
 
@@ -17,11 +19,22 @@ explicit Mo(const vector<pair<int, int>>& queries,
             bool zero_based = false, int log = 25);
 ```
 
-既定では `queries` の各要素を 1 始まりの閉区間 `[l, r]` として受け取ります。`zero_based == true` なら 0 始まりの半開区間 `[l, r)` を渡します。内部ではすべて 0 始まりの半開区間です。`n` はクエリ数で、`q` は処理順に並べた `Query{l, r, idx, ord}` の列です。`idx` は入力順の 0 始まりの添字です。
+区間クエリを受け取り、Hilbert順で処理順を決めます。
 
-区間は配列の範囲に収めます。`log` は 0 以上 31 以下です。処理順を決める際、内部の各端点に 0 以上 9999 以下のオフセットを加えます。どのオフセットでも加算結果が `int` に収まり、2 の `log` 乗未満となるように指定してください。
+| zero_based | queries の各要素 |
+| --- | --- |
+| false（既定） | 1-indexed の閉区間 [l, r] |
+| true | 0-indexed の半開区間 [l, r) |
 
-計算量はクエリ数 `Q` に対して O(Q(log + log(Q + 2) + 1)) です。
+内部の区間は0-indexedの半開区間です。n はクエリ数、q は処理順に並べた Query の列です。Query の l、r は区間の端点、idx は入力順の0-indexedの添字、ord は処理順を決める値です。
+
+**制約**
+
+- 区間は配列の範囲内。
+- log は0以上31以下。
+- 処理順の計算では各端点に0以上9999以下のランダムなオフセットを加えます。任意のオフセットに対して加算結果が int の範囲内、かつ2の log 乗未満となること。
+
+**計算量**：クエリ数 Q に対して O(Q(log + log(Q + 2) + 1))。
 
 ## solve
 
@@ -34,6 +47,36 @@ template <class A, class E, class O>
 void solve(const A& add, const E& erase, const O& out);
 ```
 
-現在区間を `[0, 0)` から移動します。追加・削除関数は移動した要素の添字を 0 始まりで受け取ります。左右で同じ操作が使える場合は 3 引数版を使えます。各区間に到達したときに `out(idx)` を呼ぶので、入力順の答えが必要なら添字 `idx` に結果を保存します。`solve` を呼ぶ前に外部の集計状態を空区間に対応させてください。
+現在区間を [0, 0) から移動し、各クエリを処理します。
 
-端点の移動回数を `D` とすると、コールバックを定数時間とした計算量は O(Q + D) です。
+| コールバック | 動作 |
+| --- | --- |
+| add_left(i) | 左端に要素 i を追加 |
+| add_right(i) | 右端に要素 i を追加 |
+| erase_left(i) | 左端の要素 i を削除 |
+| erase_right(i) | 右端の要素 i を削除 |
+| out(idx) | 対応する区間に到達したときに呼ぶ |
+
+各添字は0-indexedです。左右で共通の処理を使う場合は3引数版を指定できます。
+
+**制約**：solve の呼び出し前に、外部の集計状態を空区間の状態に初期化すること。
+
+**計算量**：端点の移動回数を D とすると O(Q + D)（各コールバックを定数時間とする）。
+
+## 使用例
+
+区間の和を入力順に求めます。
+
+```cpp
+Mo mo(queries, true);
+long long sum = 0;
+vector<long long> ans(queries.size());
+
+mo.solve(
+    [&](int i) { sum += A[i]; },
+    [&](int i) { sum -= A[i]; },
+    [&](size_t idx) { ans[idx] = sum; }
+);
+```
+
+queries は0-indexedの半開区間の配列、A は元の配列です。

@@ -1,6 +1,8 @@
 # sparse_table
 
-更新を伴わない配列について、区間の最小値などを求めます。二項演算 `op` は結合的かつ冪等である必要があります。冪等とは任意の値 `x` について `op(x, x) == x` が成り立つことです。
+固定された配列の区間最小値、最大値、最大公約数などを O(1) で求めます。
+
+## インクルード
 
 ```cpp
 #include <cassert>
@@ -10,20 +12,40 @@
 #include "sparse_table.hpp"
 ```
 
-## API
+## 共通仕様
 
 ```cpp
 template <class S, auto op>
 struct sparse_table;
+```
 
-// sparse_table<S, op> のメンバ
+S は要素の型、op は結合的かつ冪等な二項演算です。冪等とは、任意の x に対して op(x, x) が x になることです。op は S(S, S) として呼び出せることが必要です。
+
+計算量は op と要素のコピーを定数時間とします。
+
+## コンストラクタ / build
+
+```cpp
 sparse_table();
 explicit sparse_table(const std::vector<S>& v);
 void build(const std::vector<S>& v);
+```
+
+配列 v から前計算します。build は既存の内容を v から作り直します。引数なしの構築では空です。
+
+**制約**：n = v.size() として n+1 は int の範囲内。
+
+**計算量**：時間・空間ともに O(1 + n log(n + 2))。
+
+## prod / size
+
+```cpp
 S prod(int l, int r) const;
 int size() const;
 ```
 
-コンストラクタと `build(v)` は配列から作り直します。引数なしでは空です。`n = v.size()` は `n + 1` が `int` に収まる範囲とします。`op` は `S(S, S)` として呼び出せる必要があります。構築の時間と領域は O(1 + n log(n + 2)) です。
+prod は半開区間 [l, r) の要素を左から結合した結果を返します。size は配列の長さ n を返します。
 
-`prod(l, r)` は半開区間 `[l, r)` の要素を左から結合した結果を返します。制約は `0 <= l < r <= n` です。`size()` は `n` を返します。どちらも O(1) です。各計算量は `op` と要素のコピーを定数時間としています。
+**制約**：prod の引数は `0 <= l < r <= n`。
+
+**計算量**：各 O(1)。

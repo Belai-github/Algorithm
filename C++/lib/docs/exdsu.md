@@ -121,8 +121,10 @@ assert(d.diff(0, 2) == 12);
 ### potential（演算の指定）
 
 ```cpp
+// 既定の演算
 auto pot = atcoder::potential<P>();
-auto pot = atcoder::potential<P>(add, neg, zero);
+// 演算を指定する場合
+auto custom_pot = atcoder::potential<P>(add, neg, zero);
 ```
 
 ポテンシャルの型 P は可換加法群とします。add は加法、neg は加法逆元、zero は零元を返す関数です。演算を省略した場合は `std::plus<P>`、`std::negate<P>`、`P{}` を使います。

@@ -1,6 +1,13 @@
 # OrderStatisticTree
 
-要素を比較順に管理し、0 始まりの順位から要素を取得できます。`indexed_set` は比較上等価な要素を一つだけ持ち、`indexed_multiset` は重複を保持します。
+要素を比較順に管理し、順位から要素を取得できる集合・多重集合です。
+
+| 型 | 等価な要素の扱い |
+| --- | --- |
+| `indexed_set` | 1個だけ保持 |
+| `indexed_multiset` | 重複を保持（挿入順） |
+
+## インクルード
 
 ```cpp
 #include <functional>
@@ -12,7 +19,24 @@
 #include "OrderStatisticTree.hpp"
 ```
 
-GNU libstdc++ の PBDS を使用します。`indexed_set<T, Comp>`、`indexed_multiset<T, Comp>` の `Comp` は狭義弱順序を定める比較型です。既定値は `std::less<T>` です。以下の「前」は `Comp` が定める順序での前を意味します。
+GNU libstdc++ の PBDS を使用します。
+
+## 基本的な使い方
+
+```cpp
+indexed_multiset<int> ms(std::vector<int>{5, 2, 5});
+// 比較順: 2, 5, 5
+assert(ms[0] == 2);
+assert(ms.rank(5) == 1);
+assert(ms.count(5) == 2);
+```
+
+## 共通仕様
+
+- `indexed_set<T, Comp>`、`indexed_multiset<T, Comp>` の Comp は狭義弱順序を定める比較型です。既定値は `std::less<T>`。
+- 順位は0始まり。以下の「前」は Comp が定める順序での前です。多重集合では重複も1個ずつ数えます。
+- N は現在の要素数。計算量は値の比較とコピーを定数時間とします。
+- 順位や個数を int で返す API では結果が int の範囲内であること。
 
 ## コンストラクタ
 
@@ -27,8 +51,6 @@ indexed_multiset(const std::vector<T>& vec);
 
 ## 共通の操作
 
-`N` を現在の要素数とします。計算量は値の比較やコピーが定数時間の場合です。
-
 | シグネチャ | 結果 | 計算量 |
 | --- | --- | --- |
 | `const T& kth(int k) const`、`const T& operator[](int k) const` | 順位 `k` の要素への参照。`k < 0` または `k >= N` なら `std::out_of_range` | O(log(N + 2)) |
@@ -36,7 +58,7 @@ indexed_multiset(const std::vector<T>& vec);
 | `size()`、`empty()` | 要素数、空かどうか | O(1) |
 | `void clear()` | 全要素を削除 | O(N + 1) |
 
-多重集合の順位と要素数は、重複を一つずつ数えます。`kth` と `operator[]` が返した参照は、対応する要素の削除時に無効になります。順位や個数を `int` で返す API では結果が `int` に収まる必要があります。
+**参照の有効期間**：kth と operator[] が返す参照は、対応する要素の削除時に無効になります。
 
 ## indexed_set
 
@@ -57,7 +79,11 @@ PBDS の `find_by_order(k)` は順位 `k` のイテレータを返し、範囲�
 | `int count(const T& x) const` | `x` と比較上等価な要素数 | O(log(N + 2)) |
 | `int count(const T& l, const T& r) const` | `rank(r) - rank(l)`。`l` から `r` の直前までの要素数 | O(log(N + 2)) |
 
-比較上等価な要素は挿入順に並びます。`erase_one` はその先頭で `!=` による確認を行います。削除を使う場合、`!=` の結果を `Comp` が定める等価性と一致させてください。`count(l, r)` を区間の個数として使うには `r` が `l` より前に来ないように指定します。`clear()` までの挿入回数は `int` に収まる必要があります。コピーした集合には挿入回数も引き継がれます。
+**制約**
+
+- erase_one、erase_all を使う場合、`!=` の結果が Comp の等価性と一致すること。比較上等価な要素の先頭を削除対象とします。
+- count(l, r) の r は l 以降（比較順）。
+- clear までの挿入回数は int の範囲内。コピー時は挿入回数も引き継ぎます。
 
 ## 使用例
 
