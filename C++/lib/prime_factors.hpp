@@ -1,11 +1,6 @@
 // ――――――――――――――――――――――――――――――――
 //  prime factorization
 // ――――――――――――――――――――――――――――――――
-/**
- * @brief 試し割り法で素因数分解を求める。O(√n)
- * @param n 整数
- * @return map{素因数: 指数}
- */
 template <typename T>
 unordered_map<T, int> prime_factors(T n) {
     unordered_map<T, int> res;

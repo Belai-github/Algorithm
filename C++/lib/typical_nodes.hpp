@@ -106,7 +106,6 @@ struct RAddRSum {
 lazy_segtree<RAddRSum::S, RAddRSum::op, RAddRSum::e, RAddRSum::F, RAddRSum::mapping, RAddRSum::composition, RAddRSum::id> seg(N);
 
 // 区間上方下方更新・区間和(RChminChmaxRS)
-/// @see https://rsm9.hatenablog.com/entry/2021/02/01/220408#Library-Checker-Range-Chmin-Chmax-Add-Range-Sum
 struct RChminChmaxRS {
     static inline long long second_lowest(long long a, long long a2, long long c, long long c2) noexcept {
         // a < a2, c < c2 のとき全引数を昇順ソートして二番目の値

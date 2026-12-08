@@ -1,10 +1,6 @@
 // ――――――――――――――――――――――――――――――――
 //  OrderStatisticTree
 // ――――――――――――――――――――――――――――――――
-/**
- * @brief インデックス付き集合 (重複なし)
- * @brief 内部実装: Red-Black Tree
- */
 template <class T, class _Comp = std::less<T>>
 struct indexed_set : __gnu_pbds::tree<T, __gnu_pbds::null_type, _Comp, __gnu_pbds::rb_tree_tag, __gnu_pbds::tree_order_statistics_node_update> {
     using base = __gnu_pbds::tree<T, __gnu_pbds::null_type, _Comp, __gnu_pbds::rb_tree_tag, __gnu_pbds::tree_order_statistics_node_update>;
@@ -38,10 +34,6 @@ struct indexed_set : __gnu_pbds::tree<T, __gnu_pbds::null_type, _Comp, __gnu_pbd
     }
 };
 
-/**
- * @brief インデックス付き多重集合 (重複あり)
- * @note 重複を pair<T, int> で管理して実現
- */
 template <typename T, typename _Comp = std::less<T>>
 struct indexed_multiset {
     using P = std::pair<T, int>;

@@ -2,18 +2,6 @@
 //  FPS
 // ――――――――――――――――――――――――――――――――
 #include <atcoder/convolution>
-/**
- * @brief 形式的冪級数 (Formal Power Series) (Z/pZ)[[x]] 上の演算を行うクラス
- * @brief - inv(deg): 逆元 (1/f(x)) を求める。O(n log n)
- * @brief - diff(): 微分 (f'(x)) を求める。O(n)
- * @brief - integral(): 積分 (∫f(x)dx) を求める。O(n)
- * @brief - log(deg): 対数 (ln(f(x))) を求める。O(n log n)
- * @brief - exp(deg): 指数 (exp(f(x))) を求める。O(n log n)
- * @brief - pow(k, deg): k乗 (f(x)^k) を求める。O(n log n)
- * @brief - poly_div(g): 多項式除算 (f(x) // g(x), f(x) % g(x)) を求める。O(n log n)
- * @brief - multipoint_evaluation(xs): 多項式の多点評価 (f(x1), f(x2), ..., f(xm)) を求める。O(n log n + m (log m)^2) (m = xs.size())
- * @note modintの型mintが定義されている必要があります。
- */
 struct FPS : public vector<mint> {
     FPS() : vector<mint>() {
     }
@@ -414,16 +402,6 @@ struct FPS : public vector<mint> {
     }
 };
 
-/**
- * @brief 重み付き累乗和
- * @brief S(x) = Σ (c_i / (1 - a_i * x)) = Σ (Σ c_i * a_i^k) x^k を求める。O(n log n + m (log m)^2) (m = as.size())
- * @brief 多点評価の転置問題に相当する。
- * @param as 分母の係数 (points)
- * @param cs 分子の係数 (weights)
- * @param n 求める多項式の次数 + 1 (default: as.size() + 1)
- * @return FPS S(x)
- * @note as.size() == cs.size() であること。
- */
 FPS weighted_power_sum(const vector<mint>& as, const vector<mint>& cs, int n = -1) {
     assert(as.size() == cs.size());
     int m = (int)as.size();

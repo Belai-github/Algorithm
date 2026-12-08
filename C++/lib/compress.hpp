@@ -1,12 +1,6 @@
 // ――――――――――――――――――――――――――――――――
 //  compress
 // ――――――――――――――――――――――――――――――――
-/**
- * @brief 座標圧縮。O(n log n)
- * @tparam T 要素の型
- * @param vec 元の配列
- * @return 圧縮後の配列
- */
 template <class T>
 vector<int> compress(vector<T> vec) {
     vector<T> vals = vec;

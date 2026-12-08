@@ -1,10 +1,6 @@
 // ――――――――――――――――――――――――――――――――
 //  isqrt
 // ――――――――――――――――――――――――――――――――
-/**
- * @brief Newton法により floor(√n) を O(loglogN) で計算する。
- * @see https://trap.jp/post/2728/
- */
 unsigned long long isqrt_aux(int c, unsigned long long n) {
     if (c == 0) {
         return 1;

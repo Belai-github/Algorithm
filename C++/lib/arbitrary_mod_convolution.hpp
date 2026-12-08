@@ -4,12 +4,6 @@
 using namespace std;
 using namespace atcoder;
 
-/**
- * @brief 任意モジュラスでの畳み込み(動作未確認)
- * @tparam T 動的modintなど
- * @param a, b 多項式の係数列
- * @return 畳み込み結果の係数列
- */
 template <typename T>
 vector<T> arbitrary_convolution(const vector<T>& a, const vector<T>& b) {
     // 1. NTTフレンドリーな3つの素数
