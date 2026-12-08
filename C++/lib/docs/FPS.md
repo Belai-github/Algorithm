@@ -678,10 +678,10 @@ FPS weighted_power_sum(const vector<mint>& as, const vector<mint>& cs, int n = -
 
 cs[i]` とします。各点の $k$ 乗の重み付き和を次数 $k$ の係数とする級数 $F(x)$ を求めます。0乗は1とします。
 
-$
+$$
 F(x)=\sum_{k\geq 0}\left(\sum_{i=0}^{m-1}c_i a_i^k\right)x^k
 =\sum_{i=0}^{m-1}\frac{c_i}{1-a_i x}
-$
+$$
 
 **戻り値**：点数 m が0なら空列。それ以外では n を指定した場合は先頭 n 係数、既定値 -1 の場合は先頭 m+1 係数。
 
