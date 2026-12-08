@@ -116,7 +116,20 @@ def navigation(index: str, pages: set[Path]) -> list:
                 continue
             target = (LIB / unquote(raw.path)).resolve()
             if target in pages and target not in added:
-                children.append({match[1]: target.relative_to(LIB).as_posix()})
+                # A library landing page may link to its own reference subpages.
+                subdir = target.parent / target.stem.lower()
+                subpages = []
+                for entry in re.finditer(r"\[([^\]]+)\]\(([^)\s]+)\)", target.read_text(encoding="utf-8")):
+                    href = urlsplit(entry[2])
+                    if href.scheme or href.netloc or not href.path:
+                        continue
+                    child = (target.parent / unquote(href.path)).resolve()
+                    if child in pages and child.is_relative_to(subdir) and child not in added:
+                        subpages.append({entry[1]: child.relative_to(LIB).as_posix()})
+                        added.add(child)
+                path = target.relative_to(LIB).as_posix()
+                item = [{"概要": path}, *subpages] if subpages else path
+                children.append({match[1]: item})
                 added.add(target)
     finish_group()
     extra = sorted(pages - added)

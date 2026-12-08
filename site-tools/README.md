@@ -21,3 +21,5 @@ python site-tools/build.py --serve
 GitHub Pages の Source を GitHub Actions に設定します。main のライブラリ・サイト設定の変更で `docs-deploy.yml` が起動します。Markdownの相対リンクとアンカーはビルド時に検査され、問題があれば公開前に失敗します。C++の実装・テストへの相対リンクはGitHub上のファイルへ変換されます。外部サイトの応答は検査対象外です。
 
 公開先: https://belai-github.github.io/Algorithm/
+
+仕様書の改稿は [執筆規則](DOCUMENTATION_STYLE.md) に従います。
