@@ -2,15 +2,15 @@ name: Graph library tests
 on:
   push:
     paths:
-      - 'C++/lib/Graph.hpp'
-      - 'C++/lib/graph/**'
-      - 'C++/tests/graph_test.cpp'
+      - 'C\+\+/lib/Graph.hpp'
+      - 'C\+\+/lib/graph/**'
+      - 'C\+\+/tests/graph_test.cpp'
       - '.github/workflows/graph-test.yml'
   pull_request:
     paths:
-      - 'C++/lib/Graph.hpp'
-      - 'C++/lib/graph/**'
-      - 'C++/tests/graph_test.cpp'
+      - 'C\+\+/lib/Graph.hpp'
+      - 'C\+\+/lib/graph/**'
+      - 'C\+\+/tests/graph_test.cpp'
       - '.github/workflows/graph-test.yml'
   workflow_dispatch:
 permissions:
