@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_INTERVALSET_HPP
+#define ALGORITHM_LIB_INTERVALSET_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 // IntervalSet
 // ――――――――――――――――――――――――――――――――
@@ -291,3 +294,5 @@ struct IntervalSet {
         return s;
     }
 };
+
+#endif  // ALGORITHM_LIB_INTERVALSET_HPP

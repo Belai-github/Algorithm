@@ -1,4 +1,6 @@
-#pragma once
+#ifndef ALGORITHM_LIB_GRAPH_BASIC_GRAPH_HPP
+#define ALGORITHM_LIB_GRAPH_BASIC_GRAPH_HPP 1
+
 #include "common.hpp"
 #include <cassert>
 #include <deque>
@@ -748,3 +750,5 @@ class BasicGraph {
 };
 
 }  // namespace graph
+
+#endif  // ALGORITHM_LIB_GRAPH_BASIC_GRAPH_HPP

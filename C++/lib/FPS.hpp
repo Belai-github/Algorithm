@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_FPS_HPP
+#define ALGORITHM_LIB_FPS_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  FPS
 // ――――――――――――――――――――――――――――――――
@@ -431,3 +434,5 @@ FPS weighted_power_sum(const vector<mint>& as, const vector<mint>& cs, int n = -
     res.resize(n);
     return res;
 }
+
+#endif  // ALGORITHM_LIB_FPS_HPP

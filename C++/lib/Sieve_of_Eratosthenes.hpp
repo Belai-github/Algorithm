@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_SIEVE_OF_ERATOSTHENES_HPP
+#define ALGORITHM_LIB_SIEVE_OF_ERATOSTHENES_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  Sieve of Eratosthenes
 // ――――――――――――――――――――――――――――――――
@@ -12,3 +15,5 @@ vector<bool> Sieve_of_Eratosthenes(int n = 1000000) {
     }
     return is_prime;
 }
+
+#endif  // ALGORITHM_LIB_SIEVE_OF_ERATOSTHENES_HPP

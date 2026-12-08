@@ -1,4 +1,6 @@
-#pragma once
+#ifndef ALGORITHM_LIB_GRAPH_ROOTED_TREE_HPP
+#define ALGORITHM_LIB_GRAPH_ROOTED_TREE_HPP 1
+
 #include "basic_graph.hpp"
 #include <span>
 
@@ -461,3 +463,5 @@ auto BasicGraph<Dir, Cost, Tree>::rerooting_dp(A&&... a) const
 }
 
 }  // namespace graph
+
+#endif  // ALGORITHM_LIB_GRAPH_ROOTED_TREE_HPP

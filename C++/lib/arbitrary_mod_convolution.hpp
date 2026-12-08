@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_ARBITRARY_MOD_CONVOLUTION_HPP
+#define ALGORITHM_LIB_ARBITRARY_MOD_CONVOLUTION_HPP 1
+
 #include <atcoder/convolution>
 #include <vector>
 
@@ -45,3 +48,5 @@ vector<T> arbitrary_convolution(const vector<T>& a, const vector<T>& b) {
     }
     return res;
 }
+
+#endif  // ALGORITHM_LIB_ARBITRARY_MOD_CONVOLUTION_HPP

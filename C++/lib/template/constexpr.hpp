@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TEMPLATE_CONSTEXPR_HPP
+#define ALGORITHM_LIB_TEMPLATE_CONSTEXPR_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  constexpr
 // ――――――――――――――――――――――――――――――――
@@ -38,3 +41,5 @@ constexpr array<pair<int, int>, 8> DIR_KNIGHT = {{
     {-1, -2},
     {-2, -1},
 }};
+
+#endif  // ALGORITHM_LIB_TEMPLATE_CONSTEXPR_HPP

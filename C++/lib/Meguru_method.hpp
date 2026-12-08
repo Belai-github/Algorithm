@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_MEGURU_METHOD_HPP
+#define ALGORITHM_LIB_MEGURU_METHOD_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  Meguru method
 // ――――――――――――――――――――――――――――――――
@@ -29,3 +32,5 @@ double Meguru_method(double ng, double ok, Judge& judge, double delta = 1e-9) {
     }
     return ok;
 }
+
+#endif  // ALGORITHM_LIB_MEGURU_METHOD_HPP

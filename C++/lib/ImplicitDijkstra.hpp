@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_IMPLICITDIJKSTRA_HPP
+#define ALGORITHM_LIB_IMPLICITDIJKSTRA_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  Implicit Dijkstra Sequence
 // ――――――――――――――――――――――――――――――――
@@ -39,3 +42,5 @@ vector<pair<T, State>> ImplicitDijkstraSequence(State start, F expand, int limit
     }
     return result;
 }
+
+#endif  // ALGORITHM_LIB_IMPLICITDIJKSTRA_HPP

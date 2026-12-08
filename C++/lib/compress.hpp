@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_COMPRESS_HPP
+#define ALGORITHM_LIB_COMPRESS_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  compress
 // ――――――――――――――――――――――――――――――――
@@ -11,3 +14,5 @@ vector<int> compress(vector<T> vec) {
         compressed[i] = lower_bound(vals.begin(), vals.end(), vec[i]) - vals.begin();
     return compressed;
 }
+
+#endif  // ALGORITHM_LIB_COMPRESS_HPP

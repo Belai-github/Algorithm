@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TEMPLATE_PAIR_OVERLOAD_HPP
+#define ALGORITHM_LIB_TEMPLATE_PAIR_OVERLOAD_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  pair overload
 // ――――――――――――――――――――――――――――――――
@@ -72,3 +75,5 @@ inline pair<T, U> operator-(const pair<T, U>& a) {
 using pl = pair<long long, long long>;
 using pi = pair<int, int>;
 using vp = vector<pl>;
+
+#endif  // ALGORITHM_LIB_TEMPLATE_PAIR_OVERLOAD_HPP

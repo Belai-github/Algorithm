@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_AHO_CORASICK_HPP
+#define ALGORITHM_LIB_AHO_CORASICK_HPP 1
+
 // ――――――――――――――――――――――――――――――――――――――――――――――――――――――――
 //  Aho-Corasick
 // ――――――――――――――――――――――――――――――――――――――――――――――――――――――――
@@ -297,3 +300,5 @@ struct Aho_Corasick_26 {
         }
     }
 };
+
+#endif  // ALGORITHM_LIB_AHO_CORASICK_HPP

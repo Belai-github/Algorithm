@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TEMPLATE_ABBREVIATION_HPP
+#define ALGORITHM_LIB_TEMPLATE_ABBREVIATION_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  abbreviation
 // ――――――――――――――――――――――――――――――――
@@ -44,3 +47,5 @@ using mint = modint998244353;
 
 using vm = vector<mint>;
 using vvm = vector<vector<mint>>;
+
+#endif  // ALGORITHM_LIB_TEMPLATE_ABBREVIATION_HPP

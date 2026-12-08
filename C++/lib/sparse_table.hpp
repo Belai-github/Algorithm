@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_SPARSE_TABLE_HPP
+#define ALGORITHM_LIB_SPARSE_TABLE_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  Sparse Table
 // ――――――――――――――――――――――――――――――――
@@ -61,3 +64,5 @@ struct sparse_table {
     std::vector<int> _lg;
     std::vector<std::vector<S>> _st;
 };
+
+#endif  // ALGORITHM_LIB_SPARSE_TABLE_HPP

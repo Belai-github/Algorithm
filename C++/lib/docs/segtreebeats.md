@@ -6,7 +6,7 @@
 #include "segtreebeats.hpp"
 ```
 
-ヘッダは AC Library の `atcoder/internal_bit` に依存します。インクルードガードが ACL の `atcoder/lazysegtree` と共通のため、同じ翻訳単位では先に読み込んだ方だけが定義されます。
+ヘッダは AC Library の `atcoder/internal_bit` に依存します。ACL の `atcoder/lazysegtree` と同じ翻訳単位で使用できます。
 
 ## コンストラクタ
 

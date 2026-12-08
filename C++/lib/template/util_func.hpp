@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TEMPLATE_UTIL_FUNC_HPP
+#define ALGORITHM_LIB_TEMPLATE_UTIL_FUNC_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  yn
 // ――――――――――――――――――――――――――――――――
@@ -124,3 +127,5 @@ std::vector<T> scanl(
     }
     return s;
 }
+
+#endif  // ALGORITHM_LIB_TEMPLATE_UTIL_FUNC_HPP

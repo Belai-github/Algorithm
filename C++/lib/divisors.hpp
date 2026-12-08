@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_DIVISORS_HPP
+#define ALGORITHM_LIB_DIVISORS_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  divisors
 // ――――――――――――――――――――――――――――――――
@@ -13,3 +16,5 @@ vector<T> divisors(T n) {
     sort(res.begin(), res.end());
     return res;
 }
+
+#endif  // ALGORITHM_LIB_DIVISORS_HPP

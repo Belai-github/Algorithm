@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_ORDERSTATISTICTREE_HPP
+#define ALGORITHM_LIB_ORDERSTATISTICTREE_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  OrderStatisticTree
 // ――――――――――――――――――――――――――――――――
@@ -118,3 +121,5 @@ struct indexed_multiset {
         _id = 0;
     }
 };
+
+#endif  // ALGORITHM_LIB_ORDERSTATISTICTREE_HPP

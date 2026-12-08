@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TEMPLATE_PREPROCESSOR_HPP
+#define ALGORITHM_LIB_TEMPLATE_PREPROCESSOR_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  preprocessor
 // ――――――――――――――――――――――――――――――――
@@ -23,3 +26,5 @@
 // #define pb push_back
 // #define fi first
 // #define se second
+
+#endif  // ALGORITHM_LIB_TEMPLATE_PREPROCESSOR_HPP

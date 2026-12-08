@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_HILBERTORDER_HPP
+#define ALGORITHM_LIB_HILBERTORDER_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  HilbertOrder
 // ――――――――――――――――――――――――――――――――
@@ -27,3 +30,5 @@ long long HilbertOrder(long long x, long long y, int log = 25) {
 long long HilbertOrder(const pair<long long, long long>& p, int log = 20) {
     return HilbertOrder(p.first, p.second, log);
 }
+
+#endif  // ALGORITHM_LIB_HILBERTORDER_HPP

@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_MOS_ALGORITHM_HPP
+#define ALGORITHM_LIB_MOS_ALGORITHM_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  Mo's_Algorithm
 // ――――――――――――――――――――――――――――――――
@@ -46,3 +49,5 @@ struct Mo {
     uint32_t seed = chrono::steady_clock::now().time_since_epoch().count();
     mt19937 engine{seed};
 };
+
+#endif  // ALGORITHM_LIB_MOS_ALGORITHM_HPP

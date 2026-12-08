@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TYPICAL_NODES_HPP
+#define ALGORITHM_LIB_TYPICAL_NODES_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 // typical nodes
 // ――――――――――――――――――――――――――――――――
@@ -196,3 +199,5 @@ struct RChminChmaxRS {
     }
 };
 segtree_beats<RChminChmaxRS::S, RChminChmaxRS::op, RChminChmaxRS::e, RChminChmaxRS::F, RChminChmaxRS::mapping, RChminChmaxRS::composition, RChminChmaxRS::id> seg(N);
+
+#endif  // ALGORITHM_LIB_TYPICAL_NODES_HPP

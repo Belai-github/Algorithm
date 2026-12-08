@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_CUMSUM2D_HPP
+#define ALGORITHM_LIB_CUMSUM2D_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  CumSum2D
 // ――――――――――――――――――――――――――――――――
@@ -19,3 +22,5 @@ struct CumSum2D {
         return s[x2][y2] - s[x1][y2] - s[x2][y1] + s[x1][y1];
     }
 };
+
+#endif  // ALGORITHM_LIB_CUMSUM2D_HPP

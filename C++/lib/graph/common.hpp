@@ -1,4 +1,6 @@
-#pragma once
+#ifndef ALGORITHM_LIB_GRAPH_COMMON_HPP
+#define ALGORITHM_LIB_GRAPH_COMMON_HPP 1
+
 #include <algorithm>
 #include <cstddef>
 #include <functional>
@@ -192,3 +194,5 @@ struct VirtualTreeResult {
 };
 
 }  // namespace graph
+
+#endif  // ALGORITHM_LIB_GRAPH_COMMON_HPP

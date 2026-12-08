@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_SMALLESTPRIMEFACTOR_HPP
+#define ALGORITHM_LIB_SMALLESTPRIMEFACTOR_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  Smallest Prime Factor
 // ――――――――――――――――――――――――――――――――
@@ -24,3 +27,5 @@ unordered_map<long long, int> prime_factors(long long n) {
     }
     return res;
 }
+
+#endif  // ALGORITHM_LIB_SMALLESTPRIMEFACTOR_HPP

@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_FACTORIAL_HPP
+#define ALGORITHM_LIB_FACTORIAL_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  factorial
 // ――――――――――――――――――――――――――――――――
@@ -16,3 +19,5 @@ mint comb(long long n, long long r) {
     assert(n < (int)fact.size() && r < (int)invf.size());
     return fact[n] * invf[r] * invf[n - r];
 }
+
+#endif  // ALGORITHM_LIB_FACTORIAL_HPP

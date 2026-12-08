@@ -1,5 +1,5 @@
-#ifndef ATCODER_LAZYSEGTREE_HPP
-#define ATCODER_LAZYSEGTREE_HPP 1
+#ifndef ALGORITHM_LIB_SEGTREEBEATS_HPP
+#define ALGORITHM_LIB_SEGTREEBEATS_HPP 1
 
 #include <algorithm>
 #include <cassert>
@@ -217,4 +217,4 @@ struct segtree_beats {
 
 }  // namespace atcoder
 
-#endif  // ATCODER_LAZYSEGTREE_HPP
+#endif  // ALGORITHM_LIB_SEGTREEBEATS_HPP

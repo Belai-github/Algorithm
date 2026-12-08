@@ -1,5 +1,5 @@
-#ifndef ATCODER_EXDSU_HPP
-#define ATCODER_EXDSU_HPP 1
+#ifndef ALGORITHM_LIB_EXDSU_HPP
+#define ALGORITHM_LIB_EXDSU_HPP 1
 
 #include <algorithm>
 #include <cassert>
@@ -357,4 +357,4 @@ exdsu(int, potential_ops<P, Add, Neg, Zero>) -> exdsu<std::nullptr_t, P, std::pl
 
 }  // namespace atcoder
 
-#endif  // ATCODER_EXDSU_HPP
+#endif  // ALGORITHM_LIB_EXDSU_HPP

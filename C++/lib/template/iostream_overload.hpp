@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_TEMPLATE_IOSTREAM_OVERLOAD_HPP
+#define ALGORITHM_LIB_TEMPLATE_IOSTREAM_OVERLOAD_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  operator <<, >> overload
 // ――――――――――――――――――――――――――――――――
@@ -261,3 +264,5 @@ istream& operator>>(istream& is, Zip<Ts...> z) {
     }
     return is;
 }
+
+#endif  // ALGORITHM_LIB_TEMPLATE_IOSTREAM_OVERLOAD_HPP

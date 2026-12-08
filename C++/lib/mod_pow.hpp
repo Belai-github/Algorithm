@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_MOD_POW_HPP
+#define ALGORITHM_LIB_MOD_POW_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  mod_pow
 // ――――――――――――――――――――――――――――――――
@@ -12,3 +15,5 @@ long long mod_pow(long long a, long long n, const long long& mod = (long long)MO
     }
     return (long long)res;
 }
+
+#endif  // ALGORITHM_LIB_MOD_POW_HPP

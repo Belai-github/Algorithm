@@ -1,3 +1,6 @@
+#ifndef ALGORITHM_LIB_ISQRT_HPP
+#define ALGORITHM_LIB_ISQRT_HPP 1
+
 // ――――――――――――――――――――――――――――――――
 //  isqrt
 // ――――――――――――――――――――――――――――――――
@@ -19,3 +22,5 @@ unsigned long isqrt(unsigned long long n) {
         return n <= a * a - 1 ? a - 1 : a;
     }
 }
+
+#endif  // ALGORITHM_LIB_ISQRT_HPP
