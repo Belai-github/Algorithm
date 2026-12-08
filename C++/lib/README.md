@@ -1,12 +1,12 @@
 # C++ ライブラリ
 
-各仕様書に、インクルード方法、API、入力の制約、計算量を記載しています。単一ヘッダの仕様書は `docs/` に、複数ヘッダで構成するライブラリの仕様書は各ディレクトリの `README.md` にあります。構成は [AC Library の日本語ドキュメント](https://atcoder.github.io/ac-library/production/document_ja/) を参考にしています。
+各仕様書に、インクルード方法、API、入力の制約、計算量を記載しています。ライブラリの仕様書は `docs/` に、共通テンプレートの仕様書は `template/README.md` にあります。構成は [AC Library の日本語ドキュメント](https://atcoder.github.io/ac-library/production/document_ja/) を参考にしています。
 
 ## グラフ・文字列
 
 | ヘッダ | 用途 | 仕様書 |
 | --- | --- | --- |
-| `Graph.hpp` | グラフ・木の構築、探索、構造解析、木上のクエリ | [Graph](graph/README.md) |
+| `Graph.hpp` | グラフ・木の構築、探索、構造解析、木上のクエリ | [Graph](docs/Graph.md) |
 | `ImplicitDijkstra.hpp` | 遷移関数で定義した状態空間の最短路 | [ImplicitDijkstra](docs/ImplicitDijkstra.md) |
 | `exdsu.hpp` | 成分の集約とポテンシャル差付き Union-Find | [exdsu](docs/exdsu.md) |
 | `Aho_Corasick.hpp` | 複数パターンの文字列検索 | [Aho_Corasick](docs/Aho_Corasick.md) |
