@@ -5,7 +5,7 @@
 ## connected_components
 
 ```cpp
-vector<vector<int>> G.connected_components() const;
+vector<vector<int>> connected_components() const;
 ```
 
 無向グラフを連結成分に分解します。各内側の配列は1つの連結成分に属する頂点番号の列です。孤立頂点も1つの成分になります。
@@ -17,8 +17,8 @@ vector<vector<int>> G.connected_components() const;
 ## is_tree / validate_tree
 
 ```cpp
-bool G.is_tree() const;
-void G.validate_tree() const;
+bool is_tree() const;
+void validate_tree() const;
 ```
 
 頂点数が1以上、辺数が N−1、全頂点が連結という条件を満たすか判定します。`validate_tree()` は木でなければ `std::invalid_argument` を送出します。
@@ -30,7 +30,7 @@ void G.validate_tree() const;
 ## is_bipartite
 
 ```cpp
-bool G.is_bipartite() const;
+bool is_bipartite() const;
 ```
 
 二部グラフなら `true`、そうでなければ `false` を返します。自己ループが存在するグラフは二部グラフではありません。
@@ -42,7 +42,7 @@ bool G.is_bipartite() const;
 ## find_cycle
 
 ```cpp
-optional<graph::TrailResult> G.find_cycle() const;
+optional<graph::TrailResult> find_cycle() const;
 ```
 
 閉路を1つ検出します。閉路が存在しなければ `nullopt` を返します。
@@ -61,7 +61,7 @@ struct TrailResult {
 ## scc
 
 ```cpp
-graph::SCCResult G.scc() const;
+graph::SCCResult scc() const;
 
 struct SCCResult {
     vector<int> id;
@@ -85,7 +85,7 @@ if (s.id[u] == s.id[v]) {
 ## condensation
 
 ```cpp
-DiGraph G.condensation(const graph::SCCResult& s) const;
+DiGraph condensation(const graph::SCCResult& s) const;
 ```
 
 強連結成分を頂点とする重みなし有向非巡回グラフ（DAG）を返します。異なる成分間に元の辺が存在する場合、対応する縮約頂点間に1本の辺を登録します。縮約辺には新しい辺IDを割り当てます。
@@ -97,7 +97,7 @@ DiGraph G.condensation(const graph::SCCResult& s) const;
 ## topological_sort
 
 ```cpp
-optional<vector<int>> G.topological_sort() const;
+optional<vector<int>> topological_sort() const;
 ```
 
 すべての辺 u → v について u が v より先に現れる頂点順序を返します。閉路がある場合は `nullopt` を返します。空グラフでは空の頂点列を持つ有効な結果を返します。
@@ -118,7 +118,7 @@ if (ord) {
 ## lowlink
 
 ```cpp
-graph::LowLinkResult G.lowlink() const;
+graph::LowLinkResult lowlink() const;
 
 struct LowLinkResult {
     vector<int> ord, low, bridges, articulation_points;
@@ -141,7 +141,7 @@ struct LowLinkResult {
 ## biconnected_components
 
 ```cpp
-graph::BiconnectedResult G.biconnected_components() const;
+graph::BiconnectedResult biconnected_components() const;
 
 struct BiconnectedResult {
     vector<vector<int>> vertices, edge_ids;
@@ -159,7 +159,7 @@ struct BiconnectedResult {
 ## two_edge_connected_components
 
 ```cpp
-vector<vector<int>> G.two_edge_connected_components() const;
+vector<vector<int>> two_edge_connected_components() const;
 ```
 
 橋をすべて除去した後の連結成分を返します。各頂点はちょうど1つの成分に属します。
@@ -171,7 +171,7 @@ vector<vector<int>> G.two_edge_connected_components() const;
 ## kruskal
 
 ```cpp
-graph::MSTResult<D> G.kruskal() const;
+graph::MSTResult<D> kruskal() const;
 
 template<class D>
 struct MSTResult {
@@ -196,7 +196,7 @@ Kruskal法で最小全域森を求めます。グラフが連結なら最小全�
 ## eulerian_trail
 
 ```cpp
-optional<graph::TrailResult> G.eulerian_trail(int start = -1) const;
+optional<graph::TrailResult> eulerian_trail(int start = -1) const;
 ```
 
 全辺をちょうど1回ずつ通るEuler路を構築します。存在しない場合は `nullopt` を返します。頂点を複数回通ることは可能です。
@@ -212,7 +212,7 @@ optional<graph::TrailResult> G.eulerian_trail(int start = -1) const;
 ## reversed
 
 ```cpp
-GType G.reversed() const;
+GType reversed() const;
 ```
 
 すべての辺の向きを反転したグラフを返します。重みと辺IDを維持します。

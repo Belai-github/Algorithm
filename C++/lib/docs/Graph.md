@@ -8,7 +8,7 @@
 #include "Graph.hpp"
 ```
 
-C++20以降。標準ライブラリのみで使用できます。
+C++20以降で使用します。標準ライブラリのみで動作します。
 
 ## 基本的な使い方
 
@@ -108,7 +108,6 @@ using BasicGraph = graph::BasicGraph<Directed, Cost, IsTree>;
 - `Directed`：有向グラフなら `true`、無向グラフなら `false`。
 - `Cost`：辺の重みの型。重みなしの場合は `void`。
 - `IsTree`：無向木を扱う場合は `true`。木専用のAPIが利用可能になります。
-
 - `Cost` は `void` または `bool` 以外の算術型です。
 - `IsTree = true` の場合は `Directed = false` とします。木専用APIを呼ぶ時点で、辺集合は連結かつ非巡回であることが必要です。
 
@@ -116,7 +115,7 @@ using BasicGraph = graph::BasicGraph<Directed, Cost, IsTree>;
 
 | 表記 | 意味 |
 | --- | --- |
-| `GType` | グラフ型を表す説明用の型名。実際には `Graph`、`WGraph` などを指定 |
+| `GType` | グラフ型を表す説明用の型名（ライブラリで定義する型エイリアスではない）。`Graph`、`WGraph` などに対応 |
 | `G` | グラフ型のオブジェクト |
 | `T` | 木専用型（`Tree`、`WTree` など）のオブジェクト |
 | `R` | `G.rooted()` が返す根付き木 |
@@ -124,7 +123,7 @@ using BasicGraph = graph::BasicGraph<Directed, Cost, IsTree>;
 | `D` | 距離・重みの集約結果の型 |
 | `Options...` | [タグ付きコールバック](graph/traversal.md#コールバックの指定方法) |
 
-標準ライブラリの型名は `std::` を省略して記載します。結果型とコールバックは `graph::` 名前空間にあります。
+各APIの宣言はクラス内での記述形式を用い、戻り値の `auto` は推論される型に置き換えて示す場合があります。表や使用例では上記のオブジェクト名を用います。標準ライブラリの型名は `std::` を省略し、結果型とコールバックは `graph::` 名前空間にあります。
 
 ### 重み型と距離型
 

@@ -1,10 +1,12 @@
 // Compatibility for links to the former single Graph reference page.
 (() => {
-  if (!/\/docs\/Graph\/?$/.test(window.location.pathname) || !window.location.hash) return;
+  if (!/\/docs\/Graph(?:\/index\.html|\/)?$/.test(window.location.pathname) || !window.location.hash) return;
   let hash;
   try { hash = decodeURIComponent(window.location.hash.slice(1)); }
   catch (_) { return; }
   const links = {
+  "1-使い方共通仕様": "#共通仕様",
+  "最初の使用例": "#基本的な使い方",
   "コンストラクタ": "../graph/construction/#コンストラクタ",
   "operator": "../graph/construction/#operator",
   "add_edge": "../graph/construction/#add_edge",
@@ -71,6 +73,9 @@
   "10-テスト": "../graph/testing/"
 };
   if (Object.prototype.hasOwnProperty.call(links, hash)) {
-    window.location.replace(new URL(links[hash], window.location.href).href);
+    const base = new URL(window.location.href);
+    base.pathname = base.pathname.replace(/(?:\/index\.html|\/)?$/, "/");
+    base.hash = "";
+    window.location.replace(new URL(links[hash], base.href).href);
   }
 })();

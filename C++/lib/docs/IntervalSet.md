@@ -78,23 +78,12 @@ IntervalSet(const vector<VAL>& v, const VAL& identity = VAL());
 
 | API | 戻り値 |
 | --- | --- |
-| `begin()`、`end()` | 左端の昇順で列挙するイテレータ範囲 |
-| `get(p)` | p を含む区間のイテレータ。未被覆なら end() |
-| `lower_bound(p)` | p を含む区間、または p より右の最初の区間のイテレータ。該当なしなら end() |
-| `get_val(p)`、`operator[](p)` | p の値。未被覆なら identity |
-| `covered(p)` | p が被覆済みか |
-| `same(p, q)` | p、q が同じ保存区間に属するか。どちらかが未被覆なら false |
-
-```cpp
-iterator begin();
-iterator end();
-iterator get(const T& p);
-iterator lower_bound(const T& p);
-VAL get_val(const T& p);
-VAL operator[](const T& p);
-bool covered(const T& p);
-bool same(const T& p, const T& q);
-```
+| `iterator begin()`、`iterator end()` | 左端の昇順で列挙するイテレータ範囲 |
+| `iterator get(const T& p)` | p を含む区間のイテレータ。未被覆なら end() |
+| `iterator lower_bound(const T& p)` | p を含む区間、または p より右の最初の区間のイテレータ。該当なしなら end() |
+| `VAL get_val(const T& p)`、`VAL operator[](const T& p)` | p の値。未被覆なら identity |
+| `bool covered(const T& p)` | p が被覆済みか |
+| `bool same(const T& p, const T& q)` | p、q が同じ保存区間に属するか。どちらかが未被覆なら false |
 
 **計算量**：begin、end は O(1)、その他は O(log(M + 2))。
 

@@ -7,7 +7,7 @@
 ## distance_from
 
 ```cpp
-vector<D> T.distance_from(int s) const;
+vector<D> distance_from(int s) const;
 ```
 
 s から全頂点への単純路の重みの総和を返します。根付き木を作成して距離配列を取得する処理に相当します。負の重みも扱えます。
@@ -19,7 +19,7 @@ s から全頂点への単純路の重みの総和を返します。根付き木
 ## diameter
 
 ```cpp
-graph::DiameterResult<D> T.diameter() const;
+graph::DiameterResult<D> diameter() const;
 
 template<class D>
 struct DiameterResult {
@@ -44,7 +44,7 @@ struct DiameterResult {
 ## centroids
 
 ```cpp
-vector<int> T.centroids() const;
+vector<int> centroids() const;
 ```
 
 木の重心をすべて返します。重心とは、その頂点を削除したときに残る各連結成分の頂点数が N/2 以下となる頂点です。
@@ -54,7 +54,7 @@ vector<int> T.centroids() const;
 ## centroid_decomposition
 
 ```cpp
-vector<int> T.centroid_decomposition() const;
+vector<int> centroid_decomposition() const;
 ```
 
 木を重心で再帰的に分割し、重心木を構築します。戻り値 `p[v]` は重心木における頂点 v の親の頂点番号です。根の親は -1 です。

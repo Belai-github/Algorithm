@@ -52,7 +52,8 @@ dp[f] ── put_edge(dp[f], f → v) ──┘
 ## bottom_up_dp（4引数）
 
 ```cpp
-vector<V> R.bottom_up_dp(Op op, S e, PutEdge put_edge, PutVertex put_vertex) const;
+template<class Op, class S, class PutEdge, class PutVertex>
+vector<V> bottom_up_dp(Op op, S e, PutEdge put_edge, PutVertex put_vertex) const;
 ```
 
 根付き木の各頂点について、その部分木に対するDP値を求めます。
@@ -82,7 +83,7 @@ auto dp = R.bottom_up_dp(op, 0LL, put_edge, put_vertex);
 
 ```cpp
 template<class T, class F>
-vector<T> R.bottom_up_dp<T>(F transition) const;
+vector<T> bottom_up_dp(F&& transition) const;
 ```
 
 各頂点のDP値を、子の計算済みDP値全体から任意の関数で求めます。DP型 T は明示的に指定します。
@@ -165,7 +166,7 @@ auto dp = R.bottom_up_dp<vector<long long>>(
 
 ```cpp
 template<class T, class F>
-vector<T> R.top_down_dp(T root_value, F transition) const;
+vector<T> top_down_dp(T root_value, F&& transition) const;
 ```
 
 根のDP値を `root_value` とし、親から子へ行きがけ順に状態を伝播します。
@@ -189,8 +190,13 @@ auto dp = R.top_down_dp(0LL, [](long long x, const auto& e) {
 ## rerooting_dp
 
 ```cpp
-vector<V> R.rerooting_dp(Op op, S e, PutEdge put_edge, PutVertex put_vertex) const;
-vector<V> T.rerooting_dp(Op op, S e, PutEdge put_edge, PutVertex put_vertex) const;
+// 根付き木 R のメンバ
+template<class Op, class S, class PutEdge, class PutVertex>
+vector<V> rerooting_dp(Op op, S e, PutEdge put_edge, PutVertex put_vertex) const;
+
+// 木 T のメンバ
+template<class... A>
+auto rerooting_dp(A&&... args) const;
 ```
 
 各頂点 v について、木全体を v で根付けた場合の根のDP値 `ans[v]` を返します。同じ遷移を使った `T.rooted(v).bottom_up_dp(op, e, put_edge, put_vertex)[v]` と一致します。

@@ -72,8 +72,9 @@ auto d = G.dijkstra(s,
 ## dfs / dfs_all
 
 ```cpp
-graph::DFSResult G.dfs(int s, Options... options) const;
-graph::DFSResult G.dfs_all(Options... options) const;
+template<class... O>
+graph::DFSResult dfs(int s, O... options) const;
+graph::DFSResult dfs_all(Options... options) const;
 ```
 
 深さ優先探索を行います。`dfs(s)` は始点 s から探索し、`dfs_all()` は未訪問頂点を頂点番号の昇順に始点として選び、DFS森を構築します。

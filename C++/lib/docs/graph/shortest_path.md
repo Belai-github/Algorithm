@@ -20,8 +20,10 @@ BFS・0-1 BFS・Dijkstra法では、単一始点と多始点の両方を指定�
 ## bfs
 
 ```cpp
-graph::ShortestPathResult<int> G.bfs(int s, Options... options) const;
-graph::ShortestPathResult<int> G.bfs(const vector<int>& sources, Options... options) const;
+template<class... O>
+graph::ShortestPathResult<int> bfs(int s, O... options) const;
+template<class... O>
+graph::ShortestPathResult<int> bfs(const vector<int>& sources, O... options) const;
 ```
 
 始点から各頂点までの最小の辺数を求めます。重み付きグラフでも各辺を長さ 1 として扱います。
@@ -40,8 +42,10 @@ auto d2 = G.bfs(vector<int>{0, 3});
 ## zero_one_bfs
 
 ```cpp
-graph::ShortestPathResult<D> G.zero_one_bfs(int s, Options... options) const;
-graph::ShortestPathResult<D> G.zero_one_bfs(const vector<int>& sources, Options... options) const;
+template<class... O>
+graph::ShortestPathResult<D> zero_one_bfs(int s, O... options) const;
+template<class... O>
+graph::ShortestPathResult<D> zero_one_bfs(const vector<int>& sources, O... options) const;
 ```
 
 辺の重みが 0 または 1 のグラフの最短距離を求めます。
@@ -55,8 +59,10 @@ graph::ShortestPathResult<D> G.zero_one_bfs(const vector<int>& sources, Options.
 ## dijkstra
 
 ```cpp
-graph::ShortestPathResult<D> G.dijkstra(int s, Options... options) const;
-graph::ShortestPathResult<D> G.dijkstra(const vector<int>& sources, Options... options) const;
+template<class... O>
+graph::ShortestPathResult<D> dijkstra(int s, O... options) const;
+template<class... O>
+graph::ShortestPathResult<D> dijkstra(const vector<int>& sources, O... options) const;
 ```
 
 始点から各頂点への最短距離を求めます。
@@ -79,7 +85,8 @@ if (d.reachable(t)) {
 ## bellman_ford
 
 ```cpp
-graph::BellmanFordResult<D> G.bellman_ford(int s, Options... options) const;
+template<class... O>
+graph::BellmanFordResult<D> bellman_ford(int s, O... options) const;
 ```
 
 負辺を含むグラフで、始点から各頂点への最短距離を求めます。始点から到達できる負閉路と、その影響を受ける頂点を検出します。
@@ -104,7 +111,7 @@ if (!d.reachable(t)) {
 ## floyd_warshall
 
 ```cpp
-vector<vector<D>> G.floyd_warshall() const;
+vector<vector<D>> floyd_warshall() const;
 ```
 
 Floyd-Warshall法で全頂点対最短路を求めます。戻り値 `d[u][v]` は u から v への距離です。多重辺は最小の重みを採用します。未到達は `std::numeric_limits<D>::max()` です。
@@ -118,15 +125,16 @@ Floyd-Warshall法で全頂点対最短路を求めます。戻り値 `d[u][v]` �
 ## dag_shortest_path
 
 ```cpp
-graph::ShortestPathResult<D> G.dag_shortest_path(int s, Options... options) const;
+template<class... O>
+graph::ShortestPathResult<D> dag_shortest_path(int s, O... options) const;
 ```
 
 有向非巡回グラフ（DAG）で、始点から各頂点への最短距離を求めます。負辺も扱えます。
+
+**戻り値**：[ShortestPathResult](search_result.md#shortestpathresult)。
 
 **制約**：元のグラフ全体がDAGであり、始点が有効な頂点番号であること。
 
 **例外**：`allow_edge` の指定にかかわらず、元のグラフに閉路があれば `std::domain_error` を送出します。
 
 **計算量**：O(N+M)。
-
-**戻り値**：[ShortestPathResult](search_result.md#shortestpathresult)。

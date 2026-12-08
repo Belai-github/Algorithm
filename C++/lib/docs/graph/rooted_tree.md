@@ -5,7 +5,7 @@
 ## rooted
 
 ```cpp
-graph::RootedTree<GType> G.rooted(int root = 0) const;
+graph::RootedTree<GType> rooted(int root = 0) const;
 ```
 
 無向木を `root` で根付けた `graph::RootedTree` を返します。親、深さ、部分木サイズ、根からの距離、HLD（重軽分解）を前計算します。LCA、祖先検索、経路分解はこの前計算を利用します。
@@ -74,9 +74,9 @@ int a = R.lca(u, v);
 ## kth_ancestor / jump
 
 ```cpp
-(1) int R.kth_ancestor(int v, long long k) const;
-(2) int R.jump(int v, long long k) const;
-(3) int R.jump(int u, int v, long long k) const;
+(1) int kth_ancestor(int v, long long k) const;
+(2) int jump(int v, long long k) const;
+(3) int jump(int u, int v, long long k) const;
 ```
 
 - (1)、(2)：頂点 v から根に向かって k 本の辺を進んだ頂点。
@@ -89,8 +89,8 @@ k が0なら出発頂点、指定できる最大値なら到着頂点を返し�
 ## path / edge_path
 
 ```cpp
-vector<int> R.path(int u, int v) const;
-vector<int> R.edge_path(int u, int v) const;
+vector<int> path(int u, int v) const;
+vector<int> edge_path(int u, int v) const;
 ```
 
 u から v への単純路の頂点列、または辺ID列を返します。u=v の場合は頂点列が `{u}`、辺ID列が空配列になります。

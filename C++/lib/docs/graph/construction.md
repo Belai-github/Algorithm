@@ -72,8 +72,8 @@ cin >> H;
 ## add_edge
 
 ```cpp
-(1) int G.add_edge(int u, int v);
-(2) int G.add_edge(int u, int v, C w = 1);
+(1) int add_edge(int u, int v);
+(2) int add_edge(int u, int v, C w = 1);
 ```
 
 辺 u → v を追加し、その辺IDを返します。無向グラフでは逆方向も隣接リストに登録します。両方向は同じ辺IDを共有します。
@@ -91,12 +91,12 @@ struct Edge {
     int id;
 };
 
-int G.n() const;
-int G.m() const;
-const vector<Edge>& G.edges() const;
-const Edge& G.edge(int id) const;
+int n() const;
+int m() const;
+const vector<Edge>& edges() const;
+const Edge& edge(int id) const;
 const vector<Edge>& operator[](int v) const;
-int G.degree(int v) const;
+int degree(int v) const;
 ```
 
 | API         | 戻り値                                 |
