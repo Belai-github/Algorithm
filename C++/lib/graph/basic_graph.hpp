@@ -144,7 +144,7 @@ class BasicGraph {
     auto shortest(const std::vector<int>& sources, O... options) const {
         Options opt(std::move(options)...);
         using W = std::conditional_t<Mode == 0, int,
-                                     std::decay_t<decltype(opt.template call<edge_cost_tag>(StoredCost{}, std::declval<const Edge&>()))>>;
+                                     std::decay_t<decltype(opt.template invoke<edge_cost_tag>(StoredCost{}, std::declval<const Edge&>()))>>;
         using D = std::conditional_t<Mode == 0, int, std::common_type_t<W, long long>>;
         ShortestPathResult<D> r(n_);
         using Item = std::pair<D, int>;
@@ -166,7 +166,7 @@ class BasicGraph {
             if (r.dist[s] == 0) continue;
             r.dist[s] = 0;
             push(0, s, 1);
-            opt.template call<on_discover_tag>(Noop{}, s, D(0));
+            opt.template invoke<on_discover_tag>(Noop{}, s, D(0));
         }
         auto empty = [&] {
             if constexpr (Mode == 2)
@@ -186,16 +186,16 @@ class BasicGraph {
             auto [d, u] = item;
             if (r.settled[u] || r.dist[u] != d) continue;
             r.settled[u] = 1;
-            opt.template call<on_settle_tag>(Noop{}, u, d);
-            if (opt.template call<stop_tag>(NeverStop{}, u, d)) {
+            opt.template invoke<on_settle_tag>(Noop{}, u, d);
+            if (opt.template invoke<stop_tag>(NeverStop{}, u, d)) {
                 r.complete = false;
                 break;
             }
             for (const auto& e : adj_[u]) {
-                if (!opt.template call<allow_edge_tag>(AllowAll{}, e)) continue;
-                opt.template call<on_edge_tag>(Noop{}, e);
+                if (!opt.template invoke<allow_edge_tag>(AllowAll{}, e)) continue;
+                opt.template invoke<on_edge_tag>(Noop{}, e);
                 D w = 1;
-                if constexpr (Mode != 0) w = opt.template call<edge_cost_tag>(StoredCost{}, e);
+                if constexpr (Mode != 0) w = opt.template invoke<edge_cost_tag>(StoredCost{}, e);
                 if (!(w >= 0) || (Mode == 1 && w != 0 && w != 1))
                     throw std::domain_error("invalid shortest-path edge cost");
                 // Representable finite distances must be strictly below inf.
@@ -205,13 +205,13 @@ class BasicGraph {
                     r.dist[e.to] = next;
                     r.parent[e.to] = u;
                     r.parent_edge[e.to] = e.id;
-                    if (old == r.inf) opt.template call<on_discover_tag>(Noop{}, e.to, next);
-                    opt.template call<on_relax_tag>(Noop{}, e, old, next);
+                    if (old == r.inf) opt.template invoke<on_discover_tag>(Noop{}, e.to, next);
+                    opt.template invoke<on_relax_tag>(Noop{}, e, old, next);
                     push(next, e.to, w);
                 } else if (next == old)
-                    opt.template call<on_tie_tag>(Noop{}, e, next);
+                    opt.template invoke<on_tie_tag>(Noop{}, e, next);
             }
-            opt.template call<on_finish_tag>(Noop{}, u);
+            opt.template invoke<on_finish_tag>(Noop{}, u);
         }
         return r;
     }
@@ -262,7 +262,7 @@ class BasicGraph {
             r.depth[v] = p == -1 ? 0 : r.depth[p] + 1;
             r.preorder.push_back(v);
             stack.push_back({v, 0});
-            opt.template call<on_enter_tag>(Noop{}, v, p);
+            opt.template invoke<on_enter_tag>(Noop{}, v, p);
         };
         for (int k = 0; k < (start == -1 ? n_ : 1); ++k) {
             int s = start == -1 ? k : start;
@@ -270,33 +270,33 @@ class BasicGraph {
             enter(s, -1);
             while (!stack.empty()) {
                 int u = stack.back().v;
-                if (opt.template call<stop_tag>(NeverStop{}, u, r.depth[u])) {
+                if (opt.template invoke<stop_tag>(NeverStop{}, u, r.depth[u])) {
                     r.complete = false;
                     return r;
                 }
                 if (stack.back().i == adj_[u].size()) {
-                    opt.template call<on_exit_tag>(Noop{}, u, r.parent[u]);
+                    opt.template invoke<on_exit_tag>(Noop{}, u, r.parent[u]);
                     r.postorder.push_back(u);
                     color[u] = 2;
                     stack.pop_back();
                     if (!stack.empty()) {
                         int p = stack.back().v;
                         // Parent frame advanced past the tree edge before descending.
-                        opt.template call<on_return_tag>(Noop{}, adj_[p][stack.back().i - 1]);
+                        opt.template invoke<on_return_tag>(Noop{}, adj_[p][stack.back().i - 1]);
                     }
                     continue;
                 }
                 const auto& e = adj_[u][stack.back().i++];
-                if (!opt.template call<allow_edge_tag>(AllowAll{}, e)) continue;
-                opt.template call<on_edge_tag>(Noop{}, e);
+                if (!opt.template invoke<allow_edge_tag>(AllowAll{}, e)) continue;
+                opt.template invoke<on_edge_tag>(Noop{}, e);
                 if constexpr (!Directed)
                     if (e.id == r.parent_edge[u]) continue;
                 if (color[e.to] == 0) {
-                    opt.template call<on_tree_edge_tag>(Noop{}, e);
+                    opt.template invoke<on_tree_edge_tag>(Noop{}, e);
                     r.parent_edge[e.to] = e.id;
                     enter(e.to, u);
                 } else if (color[e.to] == 1)
-                    opt.template call<on_back_edge_tag>(Noop{}, e);
+                    opt.template invoke<on_back_edge_tag>(Noop{}, e);
             }
         }
         return r;
@@ -317,7 +317,7 @@ class BasicGraph {
     auto bellman_ford(int s, O... options) const {
         check_vertex(s);
         Options opt(std::move(options)...);
-        using W = std::decay_t<decltype(opt.template call<edge_cost_tag>(StoredCost{}, std::declval<const Edge&>()))>;
+        using W = std::decay_t<decltype(opt.template invoke<edge_cost_tag>(StoredCost{}, std::declval<const Edge&>()))>;
         using D = std::common_type_t<W, long long>;
         BellmanFordResult<D> r(n_);
         r.dist[s] = 0;
@@ -327,15 +327,15 @@ class BasicGraph {
             for (int u = 0; u < n_; ++u)
                 if (r.dist[u] != r.inf)
                     for (const auto& e : adj_[u]) {
-                        if (!opt.template call<allow_edge_tag>(AllowAll{}, e)) continue;
-                        D nd = r.dist[u] + D(opt.template call<edge_cost_tag>(StoredCost{}, e));
+                        if (!opt.template invoke<allow_edge_tag>(AllowAll{}, e)) continue;
+                        D nd = r.dist[u] + D(opt.template invoke<edge_cost_tag>(StoredCost{}, e));
                         if (nd < r.dist[e.to]) {
                             D old = r.dist[e.to];
                             r.dist[e.to] = nd;
                             r.parent[e.to] = u;
                             r.parent_edge[e.to] = e.id;
                             changed = true;
-                            opt.template call<on_relax_tag>(Noop{}, e, old, nd);
+                            opt.template invoke<on_relax_tag>(Noop{}, e, old, nd);
                         }
                     }
             if (!changed) break;
@@ -344,7 +344,7 @@ class BasicGraph {
         for (int u = 0; u < n_; ++u)
             if (r.dist[u] != r.inf)
                 for (const auto& e : adj_[u])
-                    if (opt.template call<allow_edge_tag>(AllowAll{}, e) && r.dist[u] + D(opt.template call<edge_cost_tag>(StoredCost{}, e)) < r.dist[e.to] && !r.negative[e.to]) {
+                    if (opt.template invoke<allow_edge_tag>(AllowAll{}, e) && r.dist[u] + D(opt.template invoke<edge_cost_tag>(StoredCost{}, e)) < r.dist[e.to] && !r.negative[e.to]) {
                         r.negative[e.to] = 1;
                         q.push(e.to);
                     }
@@ -352,7 +352,7 @@ class BasicGraph {
             int u = q.front();
             q.pop();
             for (const auto& e : adj_[u])
-                if (!r.negative[e.to] && opt.template call<allow_edge_tag>(AllowAll{}, e)) {
+                if (!r.negative[e.to] && opt.template invoke<allow_edge_tag>(AllowAll{}, e)) {
                     r.negative[e.to] = 1;
                     q.push(e.to);
                 }
@@ -514,7 +514,7 @@ class BasicGraph {
     {
         check_vertex(s);
         Options opt(std::move(options)...);
-        using W = std::decay_t<decltype(opt.template call<edge_cost_tag>(StoredCost{}, std::declval<const Edge&>()))>;
+        using W = std::decay_t<decltype(opt.template invoke<edge_cost_tag>(StoredCost{}, std::declval<const Edge&>()))>;
         using D = std::common_type_t<W, long long>;
         auto ord = topological_sort();
         if (!ord) throw std::domain_error("expected DAG");
@@ -524,14 +524,14 @@ class BasicGraph {
             if (r.dist[u] != r.inf) {
                 r.settled[u] = 1;
                 for (const auto& e : adj_[u])
-                    if (opt.template call<allow_edge_tag>(AllowAll{}, e)) {
-                        D nd = r.dist[u] + D(opt.template call<edge_cost_tag>(StoredCost{}, e));
+                    if (opt.template invoke<allow_edge_tag>(AllowAll{}, e)) {
+                        D nd = r.dist[u] + D(opt.template invoke<edge_cost_tag>(StoredCost{}, e));
                         if (nd < r.dist[e.to]) {
                             D old = r.dist[e.to];
                             r.dist[e.to] = nd;
                             r.parent[e.to] = u;
                             r.parent_edge[e.to] = e.id;
-                            opt.template call<on_relax_tag>(Noop{}, e, old, nd);
+                            opt.template invoke<on_relax_tag>(Noop{}, e, old, nd);
                         }
                     }
             }

@@ -83,7 +83,7 @@ class Options {
     explicit Options(O... options) : data(std::move(options)...) {
     }
     template <class Tag, class Default, class... A>
-    decltype(auto) call(Default fallback, A&&... args) {
+    decltype(auto) invoke(Default fallback, A&&... args) {
         static_assert((0 + ... + int(std::is_same_v<Tag, typename O::tag>)) <= 1,
                       "duplicate graph callback");
         return std::invoke(select<Tag, 0>(fallback), std::forward<A>(args)...);
