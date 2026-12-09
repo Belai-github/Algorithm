@@ -78,10 +78,14 @@ def main() -> int:
                     )
                 if not bundled.stat().st_size:
                     raise RuntimeError("empty bundle")
-                # No library include paths: all project and ACL headers must be bundled.
+                # Reject any residual quoted project header (including absolute paths).
+                for include in re.findall(r'^\s*#\s*include\s*"([^"]+)"', bundled.read_text(encoding="utf-8"), re.M):
+                    if not include.startswith("atcoder/"):
+                        raise RuntimeError(f"unbundled project include: {include}")
+                # Only the judge-provided ACL is available; project headers must be bundled.
                 exe = tmp / "bundled"
                 subprocess.run([args.cxx, "-std=c++20", "-O2", "-fsanitize=undefined",
-                                "-fno-sanitize-recover=undefined", str(bundled), "-o", str(exe)],
+                                "-fno-sanitize-recover=undefined", "-I", str(acl), str(bundled), "-o", str(exe)],
                                check=True, timeout=180)
                 subprocess.run([str(exe)], check=True, timeout=120)
                 print("PASS: oj-bundle", flush=True)

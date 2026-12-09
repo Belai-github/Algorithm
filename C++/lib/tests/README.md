@@ -58,4 +58,4 @@ python3 -m pip install 'online-judge-verify-helper==5.6.0' 'setuptools<81'
 python3 'C++/lib/tests/run.py' --acl /path/to/ac-library --bundle integration_test
 ```
 
-oj-bundleで統合テストを単一のC++ソースへ展開し、ライブラリのインクルードパスを与えずにコンパイル・実行します。CIでは4分割したテストとバンドル検証をGCC・Clangで実行します。
+oj-bundleで統合テストを単一のC++ソースへ展開し、自作ライブラリのインクルードパスを与えずにコンパイル・実行します。ACLの山括弧形式のインクルードはoj-bundleが保持するため、ジャッジ環境と同様にACLのインクルードパスだけを指定します。CIでは4分割したテストとバンドル検証をGCC・Clangで実行します。
