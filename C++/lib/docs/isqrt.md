@@ -1,17 +1,34 @@
 # isqrt
 
-非負整数の平方根を整数に切り下げて返します。浮動小数点演算は使いません。
+非負整数の平方根を切り下げた整数を求めます。
+
+## インクルード
 
 ```cpp
+#include <cassert>
 #include "isqrt.hpp"
 ```
 
-## API
+<a id="api"></a>
+
+## isqrt
 
 ```cpp
 unsigned long isqrt(unsigned long long n);
 ```
 
-`isqrt(0)` は 0、`isqrt(15)` は 3、`isqrt(16)` は 4 です。実装は 64 ビットの `unsigned long long` と GCC または Clang の `__builtin_clzll` を前提とします。
+$\lfloor\sqrt n\rfloor$ を整数演算で求めます。
 
-計算量は O(1 + log log(n + 2)) です。[実装の参考資料](https://trap.jp/post/2728/)
+**制約**：64ビットの unsigned long long と、GCC または Clang の `__builtin_clzll` を使用できる環境。
+
+**計算量**：$O(1+\log\log(n+2))$。
+
+## 使用例
+
+```cpp
+assert(isqrt(0) == 0);
+assert(isqrt(15) == 3);
+assert(isqrt(16) == 4);
+```
+
+[実装の参考資料](https://trap.jp/post/2728/)

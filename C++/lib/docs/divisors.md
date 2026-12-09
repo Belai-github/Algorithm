@@ -1,6 +1,8 @@
 # divisors
 
-正整数の正の約数を重複なく昇順で返します。
+正整数の正の約数を列挙します。
+
+## インクルード
 
 ```cpp
 #include <algorithm>
@@ -9,13 +11,26 @@ using std::vector;
 #include "divisors.hpp"
 ```
 
-## API
+<a id="api"></a>
+
+## divisors
 
 ```cpp
 template <class T>
 vector<T> divisors(T n);
 ```
 
-`n` は 1 以上です。試し割りの終了判定で使う `i * i` を演算型で表現できる必要があります。`divisors(12)` は `{1, 2, 3, 4, 6, 12}` を返します。
+$n$ の正の約数を重複なく昇順に並べた配列を返します。
 
-約数の個数を `d` とすると、計算量は O(√n + d log(d + 1)) です。
+**制約**
+
+- $n\geq 1$。T は整数型。
+- 試し割りの終了判定に使う `i * i` は演算型の範囲内。
+
+**計算量**：約数の個数を $d$ として $O(\sqrt n+d\log(d+1))$。
+
+## 使用例
+
+```cpp
+auto d = divisors(12); // {1, 2, 3, 4, 6, 12}
+```
