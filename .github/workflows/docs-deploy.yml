@@ -38,6 +38,10 @@ jobs:
         run: python site-tools/build.py
       - name: Verify mathematical markup
         run: python site-tools/test_math.py
+      - name: Verify API index
+        run: python site-tools/test_index.py
+      - name: Compile and run small library examples
+        run: python site-tools/test_examples.py
       - name: Configure Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5

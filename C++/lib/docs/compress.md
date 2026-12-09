@@ -5,6 +5,7 @@
 ## インクルード
 
 ```cpp
+#include <cassert>
 #include <algorithm>
 #include <vector>
 using std::vector;
@@ -33,5 +34,6 @@ vector<int> compress(vector<T> vec);
 
 ```cpp
 vector<int> a{20, -4, 20, 8};
-auto c = compress(a); // {2, 0, 2, 1}
+auto c = compress(a);
+assert((c == vector<int>{2, 0, 2, 1}));
 ```

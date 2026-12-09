@@ -5,6 +5,7 @@
 ## インクルード
 
 ```cpp
+#include <cassert>
 #include <algorithm>
 #include <vector>
 using std::vector;
@@ -32,5 +33,6 @@ $n$ の正の約数を重複なく昇順に並べた配列を返します。
 ## 使用例
 
 ```cpp
-auto d = divisors(12); // {1, 2, 3, 4, 6, 12}
+auto d = divisors(12);
+assert((d == vector<int>{1, 2, 3, 4, 6, 12}));
 ```

@@ -33,3 +33,5 @@ GitHub Pages の Source を GitHub Actions に設定します。main のライ�
 ビルド後に `python site-tools/test_math.py` を実行すると、数式の4種類の記法、コード内のリテラル、生成HTMLの数式マーカーを検査できます。
 
 ライブラリ一覧は `C++/lib/README.md`、関数・型・マクロの索引は `C++/lib/API.md` です。サイトのナビゲーションはこの分類と掲載順に連動します。API名を追加・変更するときは索引も更新します。
+
+公開前に `python site-tools/test_index.py` で生成HTMLのAPIリンクと見出しを検査します。`python site-tools/test_examples.py` はACLに依存しない9本の小規模ライブラリの使用例を C++20 でコンパイル・実行します。どちらも公開ワークフローに組み込んでいます。
