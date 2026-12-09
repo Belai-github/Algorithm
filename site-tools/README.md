@@ -1,6 +1,6 @@
 # ドキュメントサイトの保守
 
-仕様の原本は `C++/lib/README.md`、`C++/lib/docs/*.md`、`C++/lib/template/README.md` です。HTMLを直接編集する必要はありません。左側のナビゲーションはライブラリ索引の分類とリンクから生成されます。
+仕様の原本は `C++/lib/README.md`、`C++/lib/API.md`、`C++/lib/docs/` 以下の Markdown、`C++/lib/template/README.md` です。HTMLを直接編集する必要はありません。左側のナビゲーションはライブラリ索引の分類とリンクから生成されます。
 
 ## ローカルビルド
 
@@ -31,3 +31,5 @@ GitHub Pages の Source を GitHub Actions に設定します。main のライ�
 スタイルは `site-tools/assets/extra.css` にまとめています。MathJax 本体はバージョンを固定した CDN から読み込みます。
 
 ビルド後に `python site-tools/test_math.py` を実行すると、数式の4種類の記法、コード内のリテラル、生成HTMLの数式マーカーを検査できます。
+
+ライブラリ一覧は `C++/lib/README.md`、関数・型・マクロの索引は `C++/lib/API.md` です。サイトのナビゲーションはこの分類と掲載順に連動します。API名を追加・変更するときは索引も更新します。

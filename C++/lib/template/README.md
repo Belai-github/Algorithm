@@ -13,6 +13,17 @@
 #include "template/preprocessor.hpp"
 ```
 
+## 基本的な使い方
+
+```cpp
+int N;
+cin >> N;
+vl A(N);
+cin >> A;
+sort(all(A));
+cout << A << el;
+```
+
 ## abbreviation.hpp
 
 `std` と `atcoder` の名前を非修飾で使えるようにし、以下の型名を定義します。
@@ -42,6 +53,15 @@
 
 `pl`、`pi` はそれぞれ `pair<long long, long long>`、`pair<int, int>`、`vp` は `vector<pl>` です。
 
+**使用例**
+
+```cpp
+pl a{2, 3}, b{4, 5};
+auto c = a + b;   // (6, 8)
+auto d = 2LL * a; // (4, 6)
+ll x = dot(a, b); // 23
+```
+
 ## iostream_overload.hpp
 
 `pair`、`tuple`、`array`、`vector` の入出力と、`set`、`unordered_set`、`map`、`unordered_map` の出力を定義します。`vector` への入力では、先に読み込む要素数まで配列を確保します。`vector<bool>` には入力オーバーロードを使用できません。
@@ -51,6 +71,14 @@
 modint への入力は静的 modint で `int`、動的 modint で `long long` を読み、出力は `val()` を表示します。どちらも入力値が対応する整数型に収まる必要があります。
 
 `is >> zip(a, b, ...)` は配列の同じ添字にある要素を引数順に読み、次の添字に進みます。引数には少なくとも 1 本の `vector` を渡し、すべて同じ長さに揃えます。いずれの入出力も、処理する要素の入出力に必要な時間に比例します。
+
+**使用例**
+
+```cpp
+vl x(N), y(N);
+cin >> zip(x, y); // x[0], y[0], x[1], y[1], ...
+cout << x << el;
+```
 
 ## util_func.hpp
 
@@ -99,3 +127,12 @@ auto mx = scanl(a, [](long long x, long long y) { return std::max(x, y); },
 | `between(l, k, r)` | `l <= k && k < r` の判定 |
 
 マクロは同じ引数を複数回評価することがあります。`MAX`、`MIN`、`between` の引数には評価順や回数で結果が変わる式を避けます。
+
+**使用例**
+
+```cpp
+sort(all(A));
+ll sum = 0;
+rep(i, A.size()) sum += A[i];
+yn(sum > 0);
+```

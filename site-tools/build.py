@@ -96,8 +96,10 @@ def convert(markdown: str, source: Path, pages: set[Path]) -> str:
 
 def navigation(index: str, pages: set[Path]) -> list:
     """Derive groups and page order from the existing library index."""
-    nav: list = [{"ホーム": "README.md"}]
-    added = {LIB / "README.md"}
+    nav: list = [{"ホーム": "README.md"}, {"API索引": "API.md"}]
+    added = {LIB / "README.md", LIB / "API.md"}
+    if LIB / "API.md" not in pages:
+        raise FileNotFoundError(LIB / "API.md")
     group: str | None = None
     children: list = []
 

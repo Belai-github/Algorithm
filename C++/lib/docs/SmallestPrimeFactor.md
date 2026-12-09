@@ -41,7 +41,7 @@ unordered_map<long long, int> prime_factors(long long n);
 
 素因数をキー、指数を値とする連想配列を返します。$n=1$ では空です。
 
-**制約**：前計算済みで、$1\leq n<\mathrm{spf.size()}$。
+**制約**：前計算済みで、$1\leq n\leq m$。ここで $m$ は前計算した上限です。
 
 **計算量**：重複を含む素因数の個数を $k$ として期待 $O(k+1)$。
 

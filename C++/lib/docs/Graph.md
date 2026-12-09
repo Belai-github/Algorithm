@@ -74,19 +74,21 @@ BasicGraph<false, int, true> T(N); // int 重み付き無向木
 
 ## APIリファレンス
 
-| 分類 | 主なAPI |
+| 分類 | API |
 | --- | --- |
-| [構築・辺の操作](graph/construction.md) | コンストラクタ、`operator>>`、`add_edge`、辺・隣接リスト |
-| [最短路](graph/shortest_path.md) | `bfs`、`zero_one_bfs`、`dijkstra`、`bellman_ford`、`floyd_warshall`、`dag_shortest_path` |
-| [探索結果型](graph/search_result.md) | `ShortestPathResult`、`BellmanFordResult` |
-| [探索・コールバック](graph/traversal.md) | `dfs`、`dfs_all`、探索イベント・条件 |
-| [グラフの解析・変換](graph/analysis.md) | 連結成分、閉路、SCC、LowLink、最小全域森、Euler路、トポロジカル順 |
-| [根付き木](graph/rooted_tree.md) | `rooted`、`lca`、`dist`、`jump`、経路復元 |
-| [Euler Tour・HLD・補助木](graph/hld.md) | `in`、`out`、`subtree_interval`、`path_segments`、`virtual_tree` |
-| [木全体の解析](graph/tree_analysis.md) | `distance_from`、`diameter`、`centroids`、`centroid_decomposition` |
-| [木DP](graph/tree_dp.md) | `bottom_up_dp`、`top_down_dp`、`rerooting_dp` |
+| [構築・辺の操作](graph/construction.md) | [`コンストラクタ`](graph/construction.md#コンストラクタ)、[`operator>>`](graph/construction.md#operator)、[`add_edge`](graph/construction.md#add_edge)、[`辺・隣接リスト`](graph/construction.md#辺と隣接リストの参照) |
+| [最短路](graph/shortest_path.md) | [`bfs`](graph/shortest_path.md#bfs)、[`zero_one_bfs`](graph/shortest_path.md#zero_one_bfs)、[`dijkstra`](graph/shortest_path.md#dijkstra)、[`bellman_ford`](graph/shortest_path.md#bellman_ford)、[`floyd_warshall`](graph/shortest_path.md#floyd_warshall)、[`dag_shortest_path`](graph/shortest_path.md#dag_shortest_path) |
+| [探索結果型](graph/search_result.md) | [`ShortestPathResult`](graph/search_result.md#shortestpathresult)、[`BellmanFordResult`](graph/search_result.md#bellmanfordresult) |
+| [探索・コールバック](graph/traversal.md) | [`dfs`](graph/traversal.md#dfs--dfs_all)、[`dfs_all`](graph/traversal.md#dfs--dfs_all)、[`コールバック`](graph/traversal.md#コールバックの指定方法) |
+| [グラフの解析・変換](graph/analysis.md) | [`connected_components`](graph/analysis.md#connected_components)、[`is_tree`](graph/analysis.md#is_tree--validate_tree)、[`validate_tree`](graph/analysis.md#is_tree--validate_tree)、[`is_bipartite`](graph/analysis.md#is_bipartite)、[`find_cycle`](graph/analysis.md#find_cycle)、[`scc`](graph/analysis.md#scc)、[`condensation`](graph/analysis.md#condensation)、[`topological_sort`](graph/analysis.md#topological_sort)、[`lowlink`](graph/analysis.md#lowlink)、[`biconnected_components`](graph/analysis.md#biconnected_components)、[`two_edge_connected_components`](graph/analysis.md#two_edge_connected_components)、[`kruskal`](graph/analysis.md#kruskal)、[`eulerian_trail`](graph/analysis.md#eulerian_trail)、[`reversed`](graph/analysis.md#reversed) |
+| [根付き木](graph/rooted_tree.md) | [`rooted`](graph/rooted_tree.md#rooted)、[`基本情報`](graph/rooted_tree.md#基本情報)、[`lca`](graph/rooted_tree.md#lca--dist--edge_distance--is_ancestor--on_path)、[`dist`](graph/rooted_tree.md#lca--dist--edge_distance--is_ancestor--on_path)、[`edge_distance`](graph/rooted_tree.md#lca--dist--edge_distance--is_ancestor--on_path)、[`is_ancestor`](graph/rooted_tree.md#lca--dist--edge_distance--is_ancestor--on_path)、[`on_path`](graph/rooted_tree.md#lca--dist--edge_distance--is_ancestor--on_path)、[`kth_ancestor`](graph/rooted_tree.md#kth_ancestor--jump)、[`jump`](graph/rooted_tree.md#kth_ancestor--jump)、[`path`](graph/rooted_tree.md#path--edge_path)、[`edge_path`](graph/rooted_tree.md#path--edge_path) |
+| [Euler Tour・HLD・補助木](graph/hld.md) | [`in`](graph/hld.md#in--out--vertex_at--subtree_interval)、[`out`](graph/hld.md#in--out--vertex_at--subtree_interval)、[`vertex_at`](graph/hld.md#in--out--vertex_at--subtree_interval)、[`subtree_interval`](graph/hld.md#in--out--vertex_at--subtree_interval)、[`path_segments`](graph/hld.md#path_segments)、[`PathSegment`](graph/hld.md#path_segments)、[`for_each_path`](graph/hld.md#for_each_path--for_each_subtree)、[`for_each_subtree`](graph/hld.md#for_each_path--for_each_subtree)、[`virtual_tree`](graph/hld.md#virtual_tree)、[`VirtualTreeResult`](graph/hld.md#virtual_tree) |
+| [木全体の解析](graph/tree_analysis.md) | [`distance_from`](graph/tree_analysis.md#distance_from)、[`diameter`](graph/tree_analysis.md#diameter)、[`centroids`](graph/tree_analysis.md#centroids)、[`centroid_decomposition`](graph/tree_analysis.md#centroid_decomposition)、[`DiameterResult`](graph/tree_analysis.md#diameter) |
+| [木DP](graph/tree_dp.md) | [`bottom_up_dp（4引数）`](graph/tree_dp.md#bottom_up_dp4引数)、[`bottom_up_dp（1引数）`](graph/tree_dp.md#bottom_up_dp1引数)、[`ChildDP`](graph/tree_dp.md#bottom_up_dp1引数)、[`top_down_dp`](graph/tree_dp.md#top_down_dp)、[`rerooting_dp`](graph/tree_dp.md#rerooting_dp) |
 | [使用例](graph/examples.md) | 最短経路数、辺の除外、木DP、ACLとの連携 |
 | [テスト](graph/testing.md) | 回帰テスト・参考資料 |
+
+[全ライブラリのAPI索引](../API.md)
 
 ## 共通仕様
 
