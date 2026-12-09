@@ -1,4 +1,4 @@
-#include "../lib/Graph.hpp"
+#include "../Graph.hpp"
 #include <algorithm>
 #include <cassert>
 #include <iostream>

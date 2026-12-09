@@ -5,11 +5,11 @@
 リポジトリのルートで次を実行します。
 
 ```sh
-g++ -std=c++20 -O2 -Wall -Wextra -fsanitize=undefined C++/tests/graph_test.cpp -o /tmp/graph_test
+g++ -std=c++20 -O2 -Wall -Wextra -fsanitize=undefined 'C++/lib/tests/graph_test.cpp' -o /tmp/graph_test
 /tmp/graph_test
 ```
 
-Clangでも同様に実行できます。[回帰テスト](../../../tests/graph_test.cpp) には最短路、SCC、LowLink、根付き木のクエリ、HLD、木DPなどのテストが含まれています。
+Clangでも同様に実行できます。[回帰テスト](../../tests/graph_test.cpp) には最短路、SCC、LowLink、根付き木のクエリ、HLD、木DPなどのテストが含まれています。
 
 ## 参考
 

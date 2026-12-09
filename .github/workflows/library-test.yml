@@ -1,0 +1,31 @@
+name: C++ library tests
+on:
+  push:
+    paths:
+      - 'C\+\+/lib/**'
+      - '.github/workflows/library-test.yml'
+  pull_request:
+    paths:
+      - 'C\+\+/lib/**'
+      - '.github/workflows/library-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout AC Library v1.5.1
+        uses: actions/checkout@v4
+        with:
+          repository: atcoder/ac-library
+          ref: d8ca7f26686f6c78d15d13ca438ea866526e87fb
+          path: .test-deps/ac-library
+          persist-credentials: false
+      - name: Compile and run library tests
+        run: python3 'C++/lib/tests/run.py' --acl .test-deps/ac-library --cxx '${{ matrix.compiler }}'
