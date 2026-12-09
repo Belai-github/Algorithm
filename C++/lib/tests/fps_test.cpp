@@ -1,6 +1,7 @@
 #include "common.hpp"
 #include <atcoder/convolution>
 using namespace std;
+using atcoder::convolution;
 using mint = atcoder::modint998244353;
 #include "../FPS.hpp"
 
@@ -105,6 +106,10 @@ int main() {
         V pow(d); if(d) pow[0]=1;
         for(int i=0;i<k;++i) {pow=mul(pow,a);pow.resize(d);}
         CHECK(FPS(a).pow(k,d)==pow);
+        V power_input=a; power_input[0]=mint(3);
+        V power_expected(d); if(d) power_expected[0]=1;
+        for(int i=0;i<k;++i){power_expected=mul(power_expected,power_input);power_expected.resize(d);}
+        CHECK(FPS(power_input).pow(k,d)==power_expected);
         V xs=random_poly(test::integer(0,80)), cs=random_poly(xs.size());
         if(xs.size()>=3) xs[0]=xs[1]=0;
         V eval;

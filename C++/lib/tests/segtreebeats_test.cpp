@@ -21,18 +21,18 @@ static bool nonnegative_max(B::S s){return s.hi<=0;}
 
 // Independent noncommutative monoid and lazy assignment mapping.
 struct Word {string s;bool fail=false;};
-static Word combine(Word a,Word b){return {a.s+b.s};}
-static Word identity(){return {""};}
-static Word assign_char(char c,Word x){if(c)fill(x.s.begin(),x.s.end(),c);return x;}
-static char compose(char f,char g){return f?f:g;}
-static char no_update(){return 0;}
+static Word word_combine(Word a,Word b){return {a.s+b.s};}
+static Word word_identity(){return {""};}
+static Word word_assign_char(char c,Word x){if(c)fill(x.s.begin(),x.s.end(),c);return x;}
+static char word_compose(char f,char g){return f?f:g;}
+static char word_no_update(){return 0;}
 int main(){
     Seg empty; CHECK(empty.all_prod().sz==0 && empty.prod(0,0).sum==0);
     CHECK(empty.max_right<nonnegative_max>(0)==0 && empty.min_left<nonnegative_max>(0)==0);
     Seg zero(5);CHECK(zero.all_prod().sz==0);
     zero.set(2,B::S(7));CHECK(zero.all_prod().sum==7);
     {
-        atcoder::segtree_beats<Word,combine,identity,char,assign_char,compose,no_update> s(vector<Word>{{"a"},{"b"},{"c"},{"d"}});
+        atcoder::segtree_beats<Word,word_combine,word_identity,char,word_assign_char,word_compose,word_no_update> s(vector<Word>{{"a"},{"b"},{"c"},{"d"}});
         CHECK(s.prod(1,4).s=="bcd");s.apply(1,3,'x');CHECK(s.all_prod().s=="axxd");
         s.apply(3,'z');s.set(0,Word{"q"});CHECK(s.prod(0,4).s=="qxxz");
         CHECK(s.max_right(0,[](Word x){return x.s.size()<=2;})==2);
