@@ -18,6 +18,9 @@ def main() -> int:
     parser.add_argument("--acl", type=Path, required=True,
                         help="AC Library root containing the atcoder directory")
     parser.add_argument("--cxx", default=os.getenv("CXX", "g++"))
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--bundle", action="store_true", help="Also verify oj-bundle output")
     parser.add_argument("tests", nargs="*", help="Optional test names without .cpp")
     args = parser.parse_args()
     acl = args.acl.resolve()
@@ -31,6 +34,9 @@ def main() -> int:
             parser.error("unknown test name")
     if not tests:
         parser.error("no tests found")
+    if not 0 <= args.shard < args.shards:
+        parser.error("invalid shard")
+    tests = tests[args.shard::args.shards]
     failed = []
     with tempfile.TemporaryDirectory(prefix="algorithm-tests-") as tmp:
         tmp = Path(tmp)
@@ -56,10 +62,34 @@ def main() -> int:
                     check=True, timeout=180,
                 )
                 subprocess.run([str(exe)], check=True, timeout=120)
+                print(f"PASS: {test.stem}", flush=True)
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
                 failed.append(test.stem)
                 print(f"FAIL: {test.stem}: {exc}", file=sys.stderr, flush=True)
-    print(f"Passed {len(tests)-len(failed)}/{len(tests)} tests", flush=True)
+        if args.bundle:
+            print("=== oj-bundle: integration_test ===", flush=True)
+            try:
+                bundled = tmp / "bundled.cpp"
+                with bundled.open("w", encoding="utf-8") as out:
+                    subprocess.run(
+                        ["oj-bundle", "-I", str(LIB), "-I", str(acl), "-I", str(tmp),
+                         str(HERE / "integration_test.cpp")],
+                        stdout=out, check=True, timeout=120,
+                    )
+                if not bundled.stat().st_size:
+                    raise RuntimeError("empty bundle")
+                # No library include paths: all project and ACL headers must be bundled.
+                exe = tmp / "bundled"
+                subprocess.run([args.cxx, "-std=c++20", "-O2", "-fsanitize=undefined",
+                                "-fno-sanitize-recover=undefined", str(bundled), "-o", str(exe)],
+                               check=True, timeout=180)
+                subprocess.run([str(exe)], check=True, timeout=120)
+                print("PASS: oj-bundle", flush=True)
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, RuntimeError) as exc:
+                failed.append("oj-bundle")
+                print(f"FAIL: oj-bundle: {exc}", file=sys.stderr, flush=True)
+    total = len(tests) + int(args.bundle)
+    print(f"Passed {total-len(failed)}/{total} tests", flush=True)
     if failed:
         print("Failed: " + ", ".join(failed), file=sys.stderr)
     return bool(failed)
