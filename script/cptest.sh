@@ -162,16 +162,16 @@ check_yukicoder_login() {
         0) ;;
         3)
             if ! command -v "$login_command" >/dev/null 2>&1; then
-                printf -v login_command '%q %q login' "$VENV_PYTHON" "$PWD/../script/Yukicoder_Submit.py"
+                printf -v login_command '%q %q set-api-key' "$VENV_PYTHON" "$PWD/../script/Yukicoder_Submit.py"
             fi
             {
-                warn "yukicoder の提出許可が未取得・期限切れ・失効のいずれかです。"
-                printf '  1. WSL のターミナルで %s を実行します。\n' "$login_command"
-                printf '  2. 開いたブラウザで yukicoder にログインし、cptest の「許可する」を押します。\n'
-                printf '  3. 「yukicoder の提出を許可しました。」と表示されたら、テストタスクを再実行します。\n'
+                warn "yukicoder の API キーが未登録か無効です。"
+                printf '  1. yukicoder のユーザーページで API キーを発行してコピーします。\n'
+                printf '  2. WSL で %s を実行し、キーを貼り付けます。\n' "$login_command"
+                printf '  3. キーの保存後、テストタスクを再実行します。\n'
             } >&2
             ;;
-        *) warn "yukicoder の提出許可を確認できませんでした。" >&2 ;;
+        *) warn "yukicoder のAPI キーの有効性を確認できませんでした。" >&2 ;;
     esac
 }
 
